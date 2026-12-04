@@ -147,8 +147,7 @@ const lb=document.getElementById('lb'),lbs=document.getElementById('lbs'),li=lbs
 const open=(i,el)=>{last=el;const[,,o,t,m]=W[i];lb.classList.remove('zoom');li.src='full/'+o;li.alt=t+', Pietro Catarinella, '+m;document.getElementById('lcap').innerHTML='<b>'+esc(t)+'</b>, '+esc(m);lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus();};
 const close=()=>{lb.classList.remove('on','zoom');document.body.style.overflow='';li.removeAttribute('src');if(last)last.focus();};
 lb.querySelector('.x').onclick=close;
-lbs.addEventListener('click',e=>{if(e.target!==li){close();return;}const r=li.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;lb.classList.toggle('zoom');
-  if(lb.classList.contains('zoom')){requestAnimationFrame(()=>{lbs.scrollLeft=fx*li.offsetWidth-lbs.clientWidth/2;lbs.scrollTop=fy*li.offsetHeight-lbs.clientHeight/2;});}});
+lbs.addEventListener('click',close);
 // mouse: click on painting opens it, click on wall moves along, drag moves the wall
 const onPainting=(e,s)=>{const i=mod(+s.dataset.k),r=s.getBoundingClientRect();return Math.abs(e.clientX-(r.left+r.width/2))<=r.width*FR[i]/2;};
 const side=e=>{const r=tr.getBoundingClientRect();return e.clientX<r.left+r.width/2?-1:1;};

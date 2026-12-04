@@ -170,7 +170,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
 .lb{position:fixed;inset:0;z-index:9;background:#efefed;display:none}
 .lb.on{display:block}
 .lbs{position:absolute;inset:56px 0 24px;overflow:auto;display:flex;align-items:center;justify-content:center;overscroll-behavior:contain}
-.lbs img{max-width:calc(100% - 32px);max-height:100%;object-fit:contain;width:auto;height:auto;cursor:zoom-in;box-shadow:2px 6px 22px -8px rgba(0,0,0,.35)}
+.lbs img{max-width:calc(100% - 32px);max-height:100%;object-fit:contain;width:auto;height:auto;cursor:zoom-out;box-shadow:2px 6px 22px -8px rgba(0,0,0,.35)}
 .lb.zoom .lbs{display:block}
 .lb.zoom .lbs img{max-width:none;max-height:none;cursor:zoom-out;margin:0}
 .lb p{position:absolute;left:max(4vw,16px);bottom:12px;margin:0;font-size:13px;color:var(--mute)}
