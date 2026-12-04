@@ -301,3 +301,11 @@ footer .wrap{justify-content:flex-start}
 .car .slide.probe{visibility:hidden;position:absolute;width:10px}
 .car .slide .im{height:var(--h);width:100%}
 .car .slide .im img{width:100%;height:100%;object-fit:fill;display:block}
+
+/* Biography: text in the same column as the statement, portrait under the heading */
+#about .abL{display:flex;flex-direction:column;gap:18px}
+#about .abImg{display:block;width:100%;max-width:240px;aspect-ratio:4/5;object-fit:cover}
+#about .about2{display:block;max-width:640px}
+#about .about2 p{max-width:none}
+@media(max-width:760px){#about .abImg{max-width:200px}}
+@media(max-width:600px){#about .about2 p{text-align:left}}
