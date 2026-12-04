@@ -113,7 +113,7 @@ const mod=k=>((k%n)+n)%n;
 const posK=k=>Math.floor(k/n)*L+cum[mod(k)];
 const live=new Map();
 const make=k=>{const i=mod(k),[f,,,t,m]=W[i];const el=document.createElement('figure');el.className='slide';el.dataset.k=k;
-  el.style.width=(Math.ceil(widths[i])+2)+'px';el.innerHTML=`<div class="im"><img src="${(H*(window.devicePixelRatio||1)>1550)?'wall2x':'wall'}/${f}" alt="${esc(t)}, Pietro Catarinella, ${esc(m)}" draggable="false" decoding="async"></div>`;rail.appendChild(el);return el;};
+  el.style.width=(Math.ceil(widths[i])+2)+'px';el.innerHTML=`<div class="im"><img src="${(H*(window.devicePixelRatio||1)>1550)?'wall2x':'wall'}/${f}?v=20261204h" alt="${esc(t)}, Pietro Catarinella, ${esc(m)}" draggable="false" decoding="async"></div>`;rail.appendChild(el);return el;};
 const vw=()=>tr.clientWidth;
 const render=()=>{const a=-x-vw()*0.75,b=-x+vw()*1.75;
   // first k whose right edge passes a
