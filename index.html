@@ -85,20 +85,21 @@
 <script>
 {
 const W=[
- ["wall_01_01_The_Invisible_Lamp_2026.jpg",669,"01_The_Invisible_Lamp_2026.jpg","The Invisible Lamp","oil on linen, 47×27 cm, 2026",["02_The_Invisible_Lamp_2026_detail.jpg"]],
- ["wall_02_03_Why_Im_fire_he_replied_2026.jpg",930,"03_Why_Im_fire_he_replied_2026.jpg","“Why, I'm fire,” he replied","oil on linen, 100×100 cm, 2026",[]],
- ["wall_03_04_Do_It_Again_2026.jpg",698,"04_Do_It_Again_2026.jpg","Do It Again","oil on linen, 100×60 cm, 2026",[]],
- ["wall_04_12_Oral_Transmission_2026.jpg",669,"12_Oral_Transmission_2026.jpg","Oral Transmission","oil on linen, 75×50 cm, 2026",[]],
- ["wall_05_05_Wink_2026.jpg",1320,"05_Wink_2026.jpg","Wink","oil on linen, 100×167 cm, 2026",["06_Wink_2026_detail_1.jpg","07_Wink_2026_detail_2.jpg"]],
- ["wall_06_08_Documentation_2026.jpg",756,"08_Documentation_2026.jpg","Documentation","oil on linen, 100×70 cm, 2026",["09_Documentation_2026_detail.jpg"]],
- ["wall_07_10_Blind_Mans_Bluff_2026.jpg",930,"10_Blind_Mans_Bluff_2026.jpg","Blind Man's Bluff","oil on linen, 100×100 cm, 2026",[]],
- ["wall_08_11_Two_and_a_Half_Self-Portraits_2026.jpg",930,"11_Two_and_a_Half_Self-Portraits_2026.jpg","Two and a Half Self-Portraits","oil on linen, 167×100 cm, 2026",[]],
- ["wall_09_13_Eclipse_2026.jpg",814,"13_Eclipse_2026.jpg","Eclipse","oil on linen, 80×80 cm, 2026",["14_Eclipse_2026_detail.jpg"]],
- ["wall_10_15_Latecomer_2026.jpg",756,"15_Latecomer_2026.jpg","Latecomer","oil on linen, 100×70 cm, 2026",[]],
- ["wall_11_16_Untitled_Nativity_2026.jpg",930,"16_Untitled_Nativity_2026.jpg","Untitled Nativity","oil on linen, 70×100 cm, 2026",["17_Untitled_Nativity_2026_detail.jpg"]],
- ["wall_12_18_Never_Happened_2026.jpg",669,"18_Never_Happened_2026.jpg","Never Happened","oil on linen, 50×50 cm, 2026",[]]
+ ["wall_01_01_The_Invisible_Lamp_2026.jpg", 474, "01_The_Invisible_Lamp_2026.jpg", "The Invisible Lamp", "oil on linen, 47×27 cm, 2026", ["02_The_Invisible_Lamp_2026_detail.jpg"]],
+ ["wall_02_04_Do_It_Again_2026.jpg", 637, "04_Do_It_Again_2026.jpg", "Do It Again", "oil on linen, 100×60 cm, 2026", []],
+ ["wall_03_12_Oral_Transmission_2026.jpg", 753, "12_Oral_Transmission_2026.jpg", "Oral Transmission", "oil on linen, 75×50 cm, 2026", []],
+ ["wall_04_05_Wink_2026.jpg", 1576, "05_Wink_2026.jpg", "Wink", "oil on linen, 100×167 cm, 2026", ["06_Wink_2026_detail_1.jpg", "07_Wink_2026_detail_2.jpg"]],
+ ["wall_05_13_Eclipse_2026.jpg", 1029, "13_Eclipse_2026.jpg", "Eclipse", "oil on linen, 80×80 cm, 2026", ["14_Eclipse_2026_detail.jpg"]],
+ ["wall_06_11_Two_and_a_Half_Self-Portraits_2026.jpg", 1012, "11_Two_and_a_Half_Self-Portraits_2026.jpg", "Two and a Half Self-Portraits", "oil on linen, 167×100 cm, 2026", []],
+ ["wall_07_10_Blind_Mans_Bluff_2026.jpg", 1093, "10_Blind_Mans_Bluff_2026.jpg", "Blind Man's Bluff", "oil on linen, 100×100 cm, 2026", []],
+ ["wall_08_16_Untitled_Nativity_2026.jpg", 1270, "16_Untitled_Nativity_2026.jpg", "Untitled Nativity", "oil on linen, 70×100 cm, 2026", ["17_Untitled_Nativity_2026_detail.jpg"]],
+ ["wall_09_15_Latecomer_2026.jpg", 930, "15_Latecomer_2026.jpg", "Latecomer", "oil on linen, 100×70 cm, 2026", []],
+ ["wall_10_18_Never_Happened_2026.jpg", 945, "18_Never_Happened_2026.jpg", "Never Happened", "oil on linen, 50×50 cm, 2026", []],
+ ["wall_11_d03479e8-image.jpg", 1349, "03_Why_Im_fire_he_replied_2026.jpg", "“Why, I'm fire,” he replied", "oil on linen, 100×100 cm, 2026", []],
+ ["wall_12_08_Documentation_2026.jpg", 887, "08_Documentation_2026.jpg", "Documentation", "oil on linen, 100×70 cm, 2026", ["09_Documentation_2026_detail.jpg"]]
 ];
-const FR=[0.2348,0.625,0.5,0.4348,0.7357,0.5385,0.625,0.625,0.5714,0.5385,0.625,0.4348]; // painting width / slide width
+const FR=[0.3313, 0.5479, 0.3861, 0.6162, 0.452, 0.5747, 0.5319, 0.4577, 0.4375, 0.3077, 0.431, 0.459]; // painting width / slide width
+const CX=[0.5337, 0.4977, 0.3861, 0.5092, 0.5056, 0.5603, 0.4069, 0.5103, 0.575, 0.3569, 0.5582, 0.5738]; // painting centre / slide width
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tr=document.getElementById('track');
@@ -120,7 +121,7 @@ const render=()=>{const a=-x-vw()*0.75,b=-x+vw()*1.75;
   const want=new Set();for(;posK(k)<b;k++){want.add(k);let el=live.get(k);if(!el){el=make(k);live.set(k,el);}el.style.transform='translate3d('+Math.floor(posK(k)+x)+'px,0,0)';}
   live.forEach((el,k)=>{if(!want.has(k)){el.remove();live.delete(k);}});};
 const setX=v=>{x=v;render();};
-const centreOf=k=>posK(k)+widths[mod(k)]/2;
+const centreOf=k=>posK(k)+widths[mod(k)]*CX[mod(k)];
 const nearestK=()=>{const c=-x+vw()/2;let k=Math.floor((c/L))*n,best=k,d=1e12;for(let j=k-1;j<k+n+1;j++){const dd=Math.abs(centreOf(j)-c);if(dd<d){d=dd;best=j;}}return best;};
 const animTo=(target,dur)=>{cancelAnimationFrame(raf);if(rm){setX(target);return;}const from=x,t0=performance.now(),D=target-from;
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -147,7 +148,7 @@ const close=()=>{lb.classList.remove('on','zoom');document.body.style.overflow='
 lb.querySelector('.x').onclick=close;
 lbs.addEventListener('click',close);
 // mouse: click on painting opens it, click on wall moves along, drag moves the wall
-const onPainting=(e,s)=>{const i=mod(+s.dataset.k),r=s.getBoundingClientRect();return Math.abs(e.clientX-(r.left+r.width/2))<=r.width*FR[i]/2;};
+const onPainting=(e,s)=>{const i=mod(+s.dataset.k),r=s.getBoundingClientRect();return Math.abs(e.clientX-(r.left+r.width*CX[i]))<=r.width*FR[i]/2;};
 const side=e=>{const r=tr.getBoundingClientRect();return e.clientX<r.left+r.width/2?-1:1;};
 let md=null,moved=false;
 tr.addEventListener('mousemove',e=>{if(md){const dx=e.clientX-md.sx;if(Math.abs(dx)>4)moved=true;if(moved)setX(md.x0+dx);return;}
