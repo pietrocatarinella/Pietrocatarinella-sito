@@ -300,4 +300,4 @@ footer .wrap{justify-content:flex-start}
 .car .slide{position:absolute;left:0;top:0;margin:0;will-change:transform;contain:layout paint}
 .car .slide.probe{visibility:hidden;position:absolute;width:10px}
 .car .slide .im{height:var(--h);width:100%}
-.car .slide .im img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+.car .slide .im img{width:100%;height:100%;object-fit:fill;display:block}
