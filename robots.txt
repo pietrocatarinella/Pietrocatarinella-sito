@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pietrocatarinella.com/sitemap.xml
