@@ -309,3 +309,5 @@ footer .wrap{justify-content:flex-start}
 #about .about2 p{max-width:none}
 @media(max-width:760px){#about .abImg{max-width:200px}}
 @media(max-width:600px){#about .about2 p{text-align:left}}
+
+.car,.car .slide,.car img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
