@@ -314,7 +314,6 @@ footer .wrap{justify-content:flex-start}
 
 /* bilingual EN/IT */
 html:not([data-lang=it]) .l-it,html[data-lang=it] .l-en{display:none!important}
-.lsw{display:flex;gap:14px;margin-top:14px;font-size:13px;letter-spacing:.04em}
+.lsw{display:flex;justify-content:flex-end;gap:14px;margin:.2em 0 0;font-size:13px;letter-spacing:.04em}
 .lsw button{background:none;border:0;padding:6px 0;font:inherit;color:var(--mute);cursor:pointer;border-bottom:1px solid transparent;min-height:32px}
 .lsw button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
-#about .lsw{margin-top:-6px}
