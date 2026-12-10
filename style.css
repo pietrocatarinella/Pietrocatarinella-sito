@@ -324,4 +324,4 @@ html:not([data-lang=it]) .l-it,html[data-lang=it] .l-en{display:none!important}
 .studio .stTrack::-webkit-scrollbar{display:none}
 .studio .stTrack.drag{cursor:grabbing}
 .studio .stPano{display:block;height:clamp(380px,calc(100svh - 160px),900px);width:auto;max-width:none;-webkit-user-drag:none}
-#about .bioImg{display:block;width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;margin-top:28px}
+#about .bioImg{display:block;width:100%;max-width:560px;aspect-ratio:2/3;object-fit:cover;margin-top:28px}
