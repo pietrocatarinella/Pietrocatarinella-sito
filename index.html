@@ -185,8 +185,8 @@ addEventListener('load',()=>{if(rm)return;setTimeout(()=>{if(md||dir)return;cons
 b.addEventListener('click',()=>{const o=c.hidden;c.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'–':'+';});}
 </script>
 <script>
-(function(){var d=document.documentElement,K='pc-lang';function set(l){d.setAttribute('data-lang',l);document.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});try{localStorage.setItem(K,l)}catch(e){}}
-var l='en';try{l=localStorage.getItem(K)||'en'}catch(e){}if(/[?&]lang=it/.test(location.search))l='it';set(l);
+(function(){var d=document.documentElement,K='pc-lang';function set(l){d.setAttribute('data-lang',l);document.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});}
+try{localStorage.removeItem(K)}catch(e){}set(/[?&]lang=it/.test(location.search)?'it':'en');
 document.querySelectorAll('.lsw button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});})();
 </script>
 </body>
