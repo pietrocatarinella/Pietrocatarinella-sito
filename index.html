@@ -6,7 +6,7 @@
 <title>Pietro Catarinella — The Aftergaze</title>
 <link rel="canonical" href="https://pietrocatarinella.com/">
 <meta name="description" content="Pietro Catarinella (Rome, 1983), artist based in Milan. The Aftergaze: oil paintings on linen, 2026.">
-<link rel="stylesheet" href="style.css?v=20261210b">
+<link rel="stylesheet" href="style.css?v=20261210c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pietro Catarinella","jobTitle":"Artist","birthPlace":"Rome","homeLocation":"Milan","url":"https://www.pietrocatarinella.com","sameAs":["https://www.instagram.com/pietro_catarinella_/"]}</script>
 </head>
 <body>
@@ -44,13 +44,7 @@
   </section>
 
   <section class="studio" id="studio" aria-label="Studio">
-    <img class="stPano" src="img/studio_panorama.jpg" alt="Pietro Catarinella's studio in Milan" loading="lazy">
-    <div class="stRow">
-      <img src="img/studio_d1_telai.jpg" alt="Stretchers and raw linen in the studio" loading="lazy">
-      <img src="img/studio_d2_melograno.jpg" alt="Painting in progress with its source image on a tablet" loading="lazy">
-      <img src="img/studio_d3_anatomia.jpg" alt="Anatomical toy on children's drawings" loading="lazy">
-      <img src="img/studio_d4_scala.jpg" alt="Paint tubes on a ladder in front of paintings" loading="lazy">
-    </div>
+    <div class="stTrack"><img class="stPano" src="img/studio_panorama.jpg" alt="Pietro Catarinella's studio in Milan" loading="lazy" draggable="false"></div>
   </section>
 
   <section class="sec" id="about">
@@ -67,6 +61,7 @@
       <p>Il suo lavoro è stato esposto a livello internazionale in istituzioni tra cui il MACRO – Museo d&#39;Arte Contemporanea di Roma, il Wuhan Art Museum (Qintai), la Foundation Liedts-Meesen / Zebrastraat (Gand), la Fondazione Pini e BACO – Base Arte Contemporanea Odierna. È stato finalista al Lumen Prize (2017, 2019), al Premio Francesco Fabbri (2019, 2022) e al New Technological Art Award (2025), e nel 2019 ha vinto il Premio Ora.</p>
       </div>
       <div class="lsw" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="it" aria-pressed="false">IT</button></div>
+      <img class="bioImg" src="img/studio_d1_telai.jpg" alt="Stretchers and raw linen in the studio" loading="lazy">
     </div>
   </section>
 
@@ -198,6 +193,16 @@ b.addEventListener('click',()=>{const o=c.hidden;c.hidden=!o;b.setAttribute('ari
 (function(){var d=document.documentElement,K='pc-lang';function set(l){d.setAttribute('data-lang',l);document.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});}
 try{localStorage.removeItem(K)}catch(e){}set(/[?&]lang=it/.test(location.search)?'it':'en');
 document.querySelectorAll('.lsw button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});})();
+</script>
+<script>
+(function(){var t=document.querySelector('.stTrack');if(!t)return;var im=t.querySelector('img');
+function centre(){t.scrollLeft=(t.scrollWidth-t.clientWidth)/2;}
+if(im.complete)centre();else im.addEventListener('load',centre);
+var down=false,sx=0,sl=0,moved=false;
+t.addEventListener('mousedown',function(e){down=true;moved=false;sx=e.pageX;sl=t.scrollLeft;t.classList.add('drag');e.preventDefault();});
+addEventListener('mousemove',function(e){if(!down)return;var dx=e.pageX-sx;if(Math.abs(dx)>3)moved=true;t.scrollLeft=sl-dx;});
+addEventListener('mouseup',function(){down=false;t.classList.remove('drag');});
+})();
 </script>
 </body>
 </html>

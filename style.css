@@ -320,7 +320,8 @@ html:not([data-lang=it]) .l-it,html[data-lang=it] .l-en{display:none!important}
 
 /* studio band */
 .studio{padding:clamp(36px,5vw,64px) 0 0}
-.studio .stPano{display:block;width:100%;height:auto}
-.studio .stRow{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,16px);margin-top:clamp(8px,1.2vw,16px)}
-.studio .stRow img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-@media(max-width:760px){.studio .stRow{grid-template-columns:repeat(2,1fr)}}
+.studio .stTrack{width:100vw;margin-left:calc(50% - 50vw);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none}
+.studio .stTrack::-webkit-scrollbar{display:none}
+.studio .stTrack.drag{cursor:grabbing}
+.studio .stPano{display:block;height:clamp(380px,calc(100svh - 160px),900px);width:auto;max-width:none;-webkit-user-drag:none}
+#about .bioImg{display:block;width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;margin-top:28px}
