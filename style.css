@@ -319,7 +319,7 @@ html:not([data-lang=it]) .l-it,html[data-lang=it] .l-en{display:none!important}
 .lsw button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
 
 /* studio band */
-.studio{padding:clamp(36px,5vw,64px) 0 0}
+.studio{padding:0 0 clamp(40px,5vw,64px)}
 .studio .stTrack{width:100vw;margin-left:calc(50% - 50vw);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none}
 .studio .stTrack::-webkit-scrollbar{display:none}
 .studio .stTrack.drag{cursor:grabbing}
