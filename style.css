@@ -317,3 +317,10 @@ html:not([data-lang=it]) .l-it,html[data-lang=it] .l-en{display:none!important}
 .lsw{display:flex;justify-content:flex-end;gap:14px;margin:.2em 0 0;font-size:13px;letter-spacing:.04em}
 .lsw button{background:none;border:0;padding:6px 0;font:inherit;color:var(--mute);cursor:pointer;border-bottom:1px solid transparent;min-height:32px}
 .lsw button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* studio band */
+.studio{padding:clamp(36px,5vw,64px) 0 0}
+.studio .stPano{display:block;width:100%;height:auto}
+.studio .stRow{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,16px);margin-top:clamp(8px,1.2vw,16px)}
+.studio .stRow img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:760px){.studio .stRow{grid-template-columns:repeat(2,1fr)}}
