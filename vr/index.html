@@ -47,7 +47,7 @@
     <h1 class="big">Price list</h1>
     <p class="sub" id="lSub"></p>
     <table><thead><tr><th></th><th>Work</th><th class="hm">Medium</th><th>Price</th></tr></thead><tbody id="lt"></tbody></table>
-    <p class="foot">Pietro Catarinella · pietro.catarinella@gmail.com · pietrocatarinella.com</p>
+    <p class="foot">Prices in euro, subject to change. Pietro Catarinella · pietro.catarinella@gmail.com · pietrocatarinella.com</p>
     <p class="act"><button class="btn" onclick="print()">Download PDF / Print</button></p>
   </div>
 </section>
@@ -71,7 +71,7 @@
 const $=id=>document.getElementById(id),E=PC.esc;let D=null;
 const ss={get(){try{return sessionStorage.getItem('pc_vr')||''}catch(e){return ''}},set(v){try{sessionStorage.setItem('pc_vr',v)}catch(e){}}};
 const draw=()=>{PC.line($('line'),D.works,'../archivio/img/',true,',');};
-const list=()=>{$('lSub').textContent='Pietro Catarinella · The Aftergaze · available works · '+new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+const list=()=>{$('lSub').textContent='Pietro Catarinella · The Aftergaze · available works · prices as of '+(D.date?new Date(D.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):D.updated);
   $('lt').innerHTML=D.works.map(o=>`<tr><td><img src="../archivio/img/t/${E(o.img)}" alt=""></td><td class="t"><b>${E(o.t)}</b><span>${E(o.y)} · ${PC.dim(o)}</span></td><td class="hm">${E(o.tecEn)}</td><td>${PC.eur(o.prezzo,',')}</td></tr>`).join('');};
 const sheet=o=>{$('sImg').src='../archivio/img/f/'+o.img;$('sImg').alt=o.t;$('sT').textContent=o.t;$('sY').textContent=o.y;
   $('sD').innerHTML=[['Medium',E(o.tecEn)],['Size',PC.dim(o)],['Series',E(o.serie||'The Aftergaze')],['Price',PC.eur(o.prezzo,',')]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');

@@ -110,7 +110,7 @@
     <h1 class="big">Listino</h1>
     <p class="sub" id="lSub"></p>
     <table><thead><tr><th></th><th>Opera</th><th class="hm">Tecnica</th><th>Prezzo</th></tr></thead><tbody id="lt"></tbody></table>
-    <p class="foot">Pietro Catarinella · pietro.catarinella@gmail.com · pietrocatarinella.com</p>
+    <p class="foot">Prezzi in euro, soggetti a variazione. Pietro Catarinella · pietro.catarinella@gmail.com · pietrocatarinella.com</p>
     <p class="act"><button class="btn" onclick="print()">Scarica PDF / Stampa</button></p>
   </div>
 </section>
@@ -160,7 +160,7 @@ async function put(path,b64,msg){
   if(!p.ok)throw new Error(p.status===401||p.status===403?'badkey':'put '+p.status);
 }
 const utf8b64=s=>PC.b64e(new TextEncoder().encode(s));
-const vrData=()=>({works:D.works.filter(o=>o.stato==='Disponibile').map(({id,t,y,tecEn,h,w,prezzo,img,serie})=>({id,t,y,tecEn,h,w,prezzo,img,serie})),updated:new Date().toLocaleDateString('it-IT')});
+const vrData=()=>({works:D.works.filter(o=>o.stato==='Disponibile').map(({id,t,y,tecEn,h,w,prezzo,img,serie})=>({id,t,y,tecEn,h,w,prezzo,img,serie})),updated:new Date().toLocaleDateString('it-IT'),date:(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date())});
 async function publish(msg){
   toast('Pubblico…',0);
   try{
@@ -232,7 +232,7 @@ function drawVR(){const L=D.works.filter(o=>o.stato==='Disponibile');PC.line($('
 $('vp').onclick=()=>PC.step($('line'),-1);$('vn').onclick=()=>PC.step($('line'),1);
 $('line').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')PC.step($('line'),-1);if(e.key==='ArrowRight')PC.step($('line'),1);});
 function drawList(){const L=D.works.filter(o=>o.stato==='Disponibile');
-  $('lSub').textContent='Pietro Catarinella · The Aftergaze · opere disponibili · '+new Date().toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  $('lSub').textContent='Pietro Catarinella · The Aftergaze · opere disponibili · prezzi aggiornati al '+new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
   $('lt').innerHTML=L.map(o=>`<tr><td><img src="img/t/${E(o.img)}" alt=""></td><td class="t"><b>${E(o.t)}</b><span>${E(o.y)} · ${PC.dim(o)}</span></td><td class="hm">${E(o.tecEn)}</td><td>${PC.eur(o.prezzo)}</td></tr>`).join('');}
 function drawSet(){$('tok').value=store.get('pc_tok');$('tokI').textContent=store.get('pc_tok')?'Chiave presente su questo dispositivo.':'Nessuna chiave: puoi consultare ma non salvare.';$('vrPw').textContent=D.settings.vrPassword;}
 $('tokS').onclick=()=>{store.set('pc_tok',$('tok').value.trim());drawSet();toast('Chiave salvata su questo dispositivo');};
