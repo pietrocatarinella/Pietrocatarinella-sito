@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Archivio — Pietro Catarinella</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Archivio">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="a.css?v=1">
+<style>
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:6px}
+.form label{display:block;font-size:13px;color:var(--mute)}
+.form label.w{grid-column:1/-1}
+.form input,.form select,.form textarea{display:block;width:100%;margin-top:4px;font-size:16px;padding:10px 12px;border:1px solid var(--line);background:#fff;border-radius:0}
+.form textarea{min-height:90px;resize:vertical}
+.form .row{display:flex;gap:8px;align-items:end}
+.form .row input{flex:1}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.del{margin-top:30px;font-size:14px;color:#a3261b;text-decoration:underline;text-underline-offset:4px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;font-size:14px;z-index:20;max-width:min(92vw,520px);display:none}
+.toast.on{display:block}
+.set{max-width:640px;padding:clamp(28px,4vw,56px) 0 80px}
+.set h2{font-size:15px;text-transform:uppercase;margin:34px 0 8px}
+.set p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.set input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);margin-bottom:10px}
+.pw{font-family:ui-monospace,Menlo,monospace;background:#f6f6f4;padding:10px 12px;display:block;margin-bottom:10px;word-break:break-all}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pr button{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--mute);min-height:32px}
+</style>
+</head>
+<body>
+
+<section class="lock" id="lock">
+  <form id="lf" autocomplete="on">
+    <h1>Pietro Catarinella</h1>
+    <p>Archivio opere</p>
+    <input type="text" name="username" autocomplete="username" value="archivio" hidden>
+    <input type="password" id="lp" name="password" autocomplete="current-password" placeholder="Password" required>
+    <p class="err" id="le"></p>
+    <button class="btn" type="submit" id="lb">Apri</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+<header class="top"><div class="wrap in">
+  <a class="name" href="#opere">Pietro Catarinella <span>— Archivio</span></a>
+  <nav><a href="#opere" data-v="opere">Opere</a><a href="#vr" data-v="vr">Viewing room</a><a href="#listino" data-v="listino">Listino</a><a href="#impostazioni" data-v="impostazioni">Impostazioni</a></nav>
+</div></header>
+
+<section class="view wrap" id="v-opere">
+  <div class="hd">
+    <div><h1 class="big">Opere</h1><p id="cnt"></p></div>
+    <div class="flt" id="flt"></div>
+  </div>
+  <p style="margin:-8px 0 26px"><a class="btn" href="#nuova">+ Nuova opera</a></p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="view wrap" id="v-scheda">
+  <div class="sc">
+    <div class="p"><img id="sImg" alt=""></div>
+    <div>
+      <a class="back" href="#opere">← Tutte le opere</a>
+      <h1 id="sT"></h1><p class="yr" id="sY"></p>
+      <dl class="d" id="sD"></dl>
+      <div class="acts"><a class="btn" id="sE" href="#">Modifica</a><button class="btn lite" id="sC">Copia didascalia</button></div>
+    </div>
+  </div>
+  <div class="pn"><a id="pv" href="#"></a><a id="nx" href="#"></a></div>
+</section>
+
+<section class="view wrap" id="v-modifica">
+  <div class="sc">
+    <div class="p"><img id="eImg" alt=""></div>
+    <div>
+      <a class="back" id="eBack" href="#opere">← Annulla</a>
+      <h1 id="eH">Modifica</h1>
+      <form class="form" id="ef">
+        <label class="w">Titolo<input name="t" required></label>
+        <label>Anno<input name="y" inputmode="numeric" required></label>
+        <label>Serie<input name="serie"></label>
+        <label>Tecnica (IT)<input name="tec"></label>
+        <label>Technique (EN)<input name="tecEn"></label>
+        <label>Altezza (cm)<input name="h" type="number" min="1" step="0.5" required></label>
+        <label>Base (cm)<input name="w" type="number" min="1" step="0.5" required></label>
+        <label>Stato<select name="stato"></select></label>
+        <label>Posizione<input name="pos" placeholder="Studio, Milano"></label>
+        <label class="w">Prezzo (€)<span class="row"><input name="prezzo" type="number" min="0" step="50"><button type="button" class="btn lite" id="eCalc">Dal coefficiente</button></span></label>
+        <label class="w">Note (solo per te)<textarea name="note"></textarea></label>
+        <label class="w">Immagine<input name="file" type="file" accept="image/*"></label>
+      </form>
+      <div class="acts"><button class="btn" id="eS">Salva e pubblica</button></div>
+      <button class="del" id="eDel">Elimina opera</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-vr">
+  <div class="wrap hd"><h1 class="big">The Aftergaze<i>Opere disponibili · in scala reale tra loro</i></h1></div>
+  <div class="line" id="line" tabindex="0" aria-label="Opere"></div>
+  <div class="wrap vnav"><p class="note" style="margin:0" id="vrInfo"></p>
+    <div><button id="vp" aria-label="Opera precedente"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button id="vn" aria-label="Opera successiva"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+
+<section class="view wrap" id="v-listino">
+  <div class="ls">
+    <h1 class="big">Listino</h1>
+    <p class="sub" id="lSub"></p>
+    <table><thead><tr><th></th><th>Opera</th><th class="hm">Tecnica</th><th>Prezzo</th></tr></thead><tbody id="lt"></tbody></table>
+    <p class="foot">Pietro Catarinella · pietro.catarinella@gmail.com · pietrocatarinella.com</p>
+    <p class="act"><button class="btn" onclick="print()">Scarica PDF / Stampa</button></p>
+  </div>
+</section>
+
+<section class="view wrap" id="v-impostazioni">
+  <div class="set">
+    <h1 class="big">Impostazioni</h1>
+    <h2>Chiave per pubblicare</h2>
+    <p>Serve per salvare le modifiche sul sito da questo dispositivo. Resta solo su questo iPad.</p>
+    <input id="tok" type="password" placeholder="github_pat_…" autocomplete="off">
+    <p><button class="btn" id="tokS">Salva chiave</button> <span id="tokI" class="note"></span></p>
+    <h2>Viewing room per i collezionisti</h2>
+    <p>Link: <a href="../vr/" target="_blank">pietrocatarinella.com/vr/</a> — password attuale:</p>
+    <code class="pw" id="vrPw"></code>
+    <input id="vrNew" placeholder="Nuova password per la viewing room">
+    <p><button class="btn lite" id="vrS">Cambia password viewing room</button></p>
+    <h2>Password dell'archivio</h2>
+    <input id="mpNew" type="password" placeholder="Nuova password (almeno 12 caratteri)" autocomplete="new-password">
+    <p><button class="btn lite" id="mpS">Cambia password archivio</button></p>
+  </div>
+</section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="c.js?v=1"></script>
+<script>
+{
+const REPO='pietrocatarinella/pietrocatarinella-sito',API='https://api.github.com/repos/'+REPO+'/contents/';
+const STATI=['Disponibile','Opzionata','In conto vendita','In mostra','In prestito','Non in vendita','Venduta'];
+const $=id=>document.getElementById(id),E=PC.esc;
+let D=null,MP='',filt='Tutte';
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const toast=(m,ms=3200)=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);if(ms)t._h=setTimeout(()=>t.classList.remove('on'),ms);};
+
+// ---- data in/out
+async function fetchText(path){
+  const tok=store.get('pc_tok'),h={Accept:'application/vnd.github.raw+json'};if(tok)h.Authorization='Bearer '+tok;
+  try{const r=await fetch(API+path+'?ref=main&t='+Date.now(),{headers:h,cache:'no-store'});if(r.ok)return await r.text();}catch(e){}
+  const r=await fetch('../'+path+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('nodata');return r.text();
+}
+async function put(path,b64,msg){
+  const tok=store.get('pc_tok');if(!tok)throw new Error('nokey');
+  const h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};let sha;
+  const g=await fetch(API+path+'?ref=main&t='+Date.now(),{headers:h,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;else if(g.status===401)throw new Error('badkey');
+  const p=await fetch(API+path,{method:'PUT',headers:h,body:JSON.stringify({message:msg,content:b64,sha,branch:'main'})});
+  if(!p.ok)throw new Error(p.status===401||p.status===403?'badkey':'put '+p.status);
+}
+const utf8b64=s=>PC.b64e(new TextEncoder().encode(s));
+const vrData=()=>({works:D.works.filter(o=>o.stato==='Disponibile').map(({id,t,y,tecEn,h,w,prezzo,img,serie})=>({id,t,y,tecEn,h,w,prezzo,img,serie})),updated:new Date().toLocaleDateString('it-IT')});
+async function publish(msg){
+  toast('Pubblico…',0);
+  try{
+    await put('archivio/data.enc',utf8b64(await PC.enc(D,MP)),'Archivio: '+msg);
+    await put('vr/data.enc',utf8b64(await PC.enc(vrData(),D.settings.vrPassword)),'Viewing room: '+msg);
+    toast('Salvato. Il sito si aggiorna entro un paio di minuti.');return true;
+  }catch(e){
+    toast(e.message==='nokey'?'Manca la chiave per pubblicare: inseriscila in Impostazioni.':e.message==='badkey'?'La chiave per pubblicare non funziona: controllala in Impostazioni.':'Non sono riuscito a pubblicare ('+e.message+'). Le modifiche restano qui finché non chiudi la pagina.',8000);return false;
+  }
+}
+
+// ---- views
+const byId=id=>D.works.findIndex(o=>o.id===id);
+function drawGrid(){
+  const L=D.works.filter(o=>filt==='Tutte'||o.stato===filt);
+  $('cnt').textContent=L.length+(L.length===1?' opera':' opere')+(filt==='Tutte'?'':' · '+filt.toLowerCase());
+  $('grid').innerHTML=L.map(o=>`<a class="card" href="#o-${E(o.id)}"><div class="p"><img src="img/t/${E(o.img)}" alt="${E(o.t)}" loading="lazy"></div><h3>${E(o.t)}</h3><p><span>${PC.dim(o)}</span><span>${E(o.stato)}</span></p></a>`).join('')||'<p class="note">Nessuna opera in questo stato.</p>';
+  $('flt').innerHTML=['Tutte',...STATI].map(s=>`<button aria-pressed="${s===filt}" data-s="${s}">${s}</button>`).join('');
+}
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filt=b.dataset.s;drawGrid();}});
+const caption=o=>`${o.t}, ${o.y}\n${o.tecEn.charAt(0).toUpperCase()+o.tecEn.slice(1)}, ${PC.dim(o)}\nFrom the series ${o.serie}`;
+function drawSheet(i){
+  const o=D.works[i];$('sImg').src='img/f/'+o.img;$('sImg').alt=o.t;$('sT').textContent=o.t;$('sY').textContent=o.y;
+  $('sD').innerHTML=[['Tecnica',E(o.tec)],['Dimensioni',PC.dim(o)],['Serie',E(o.serie)],['Stato',E(o.stato)],['Posizione',E(o.pos)||'—'],
+    ['Prezzo',`<span class="pr"><span id="pz">••••</span><button id="pzb">Mostra</button></span>`],...(o.note?[['Note',E(o.note).replace(/\n/g,'<br>')]]:[])]
+    .map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('pzb').onclick=()=>{const v=$('pz').textContent==='••••';$('pz').textContent=v?PC.eur(o.prezzo):'••••';$('pzb').textContent=v?'Nascondi':'Mostra';};
+  $('sE').href='#modifica-'+o.id;
+  $('sC').onclick=async()=>{try{await navigator.clipboard.writeText(caption(o));toast('Didascalia copiata');}catch(e){toast(caption(o),6000);}};
+  const n=D.works.length,p=D.works[(i+n-1)%n],x=D.works[(i+1)%n];
+  $('pv').href='#o-'+p.id;$('pv').textContent='← '+p.t;$('nx').href='#o-'+x.id;$('nx').textContent=x.t+' →';
+}
+let editIdx=-1,newImg=null;
+function drawEdit(i){
+  editIdx=i;newImg=null;const f=$('ef');f.reset();
+  f.stato.innerHTML=STATI.map(s=>`<option>${s}</option>`).join('');
+  const o=i>=0?D.works[i]:{t:'',y:new Date().getFullYear(),serie:'The Aftergaze',tec:'Olio su lino',tecEn:'oil on linen',h:'',w:'',stato:'Disponibile',pos:'Studio, Milano',prezzo:'',note:''};
+  for(const k of ['t','y','serie','tec','tecEn','h','w','stato','pos','prezzo','note'])f[k].value=o[k]??'';
+  $('eH').textContent=i>=0?'Modifica':'Nuova opera';$('eBack').href=i>=0?'#o-'+o.id:'#opere';
+  $('eImg').src=i>=0?'img/f/'+o.img:'';$('eImg').style.visibility=i>=0?'visible':'hidden';$('eDel').hidden=i<0;
+}
+$('eCalc').onclick=()=>{const f=$('ef');if(f.h.value&&f.w.value)f.prezzo.value=PC.price(f.h.value,f.w.value);else toast('Prima inserisci altezza e base');};
+// resize the chosen photo to two JPEGs
+const resize=(img,max,q)=>{const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q).split(',')[1];};
+$('ef').file.addEventListener('change',e=>{const fl=e.target.files[0];if(!fl)return;const u=URL.createObjectURL(fl),im=new Image();
+  im.onload=()=>{newImg={t:resize(im,700,.82),f:resize(im,1800,.85)};$('eImg').src=u;$('eImg').style.visibility='visible';};im.onerror=()=>toast('Immagine non leggibile');im.src=u;});
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'opera';
+$('eS').onclick=async()=>{
+  const f=$('ef');if(!f.reportValidity())return;
+  if(editIdx<0&&!newImg){toast('Aggiungi la foto dell’opera');return;}
+  const o=editIdx>=0?{...D.works[editIdx]}:{};
+  for(const k of ['t','y','serie','tec','tecEn','pos','note','stato'])o[k]=f[k].value.trim();
+  o.h=+f.h.value;o.w=+f.w.value;o.prezzo=f.prezzo.value?+f.prezzo.value:0;
+  if(editIdx<0){let id=slug(o.t),n=2;while(byId(id)>=0)id=slug(o.t)+'-'+n++;o.id=id;}
+  $('eS').disabled=true;
+  try{
+    if(newImg){const name=o.id+'-'+Date.now().toString(36)+'.jpg';toast('Carico la foto…',0);
+      await put('archivio/img/t/'+name,newImg.t,'Archivio: foto '+o.t);await put('archivio/img/f/'+name,newImg.f,'Archivio: foto '+o.t);o.img=name;}
+    const before=JSON.stringify(D.works);
+    if(editIdx>=0)D.works[editIdx]=o;else D.works.unshift(o);
+    if(!await publish(o.t)){D.works=JSON.parse(before);return;}
+    location.hash='#o-'+o.id;
+  }catch(e){toast(e.message==='nokey'?'Manca la chiave per pubblicare: inseriscila in Impostazioni.':'Non sono riuscito a caricare la foto ('+e.message+').',8000);}
+  finally{$('eS').disabled=false;}
+};
+$('eDel').onclick=async()=>{const o=D.works[editIdx];if(!o||!confirm('Eliminare "'+o.t+'" dall’archivio?'))return;
+  const before=JSON.stringify(D.works);D.works.splice(editIdx,1);if(await publish('eliminata '+o.t))location.hash='#opere';else D.works=JSON.parse(before);};
+function drawVR(){const L=D.works.filter(o=>o.stato==='Disponibile');PC.line($('line'),L,'img/',true);$('vrInfo').textContent=L.length+' opere disponibili. È quello che vede il collezionista.';}
+$('vp').onclick=()=>PC.step($('line'),-1);$('vn').onclick=()=>PC.step($('line'),1);
+$('line').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')PC.step($('line'),-1);if(e.key==='ArrowRight')PC.step($('line'),1);});
+function drawList(){const L=D.works.filter(o=>o.stato==='Disponibile');
+  $('lSub').textContent='Pietro Catarinella · The Aftergaze · opere disponibili · '+new Date().toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  $('lt').innerHTML=L.map(o=>`<tr><td><img src="img/t/${E(o.img)}" alt=""></td><td class="t"><b>${E(o.t)}</b><span>${E(o.y)} · ${PC.dim(o)}</span></td><td class="hm">${E(o.tecEn)}</td><td>${PC.eur(o.prezzo)}</td></tr>`).join('');}
+function drawSet(){$('tok').value=store.get('pc_tok');$('tokI').textContent=store.get('pc_tok')?'Chiave presente su questo dispositivo.':'Nessuna chiave: puoi consultare ma non salvare.';$('vrPw').textContent=D.settings.vrPassword;}
+$('tokS').onclick=()=>{store.set('pc_tok',$('tok').value.trim());drawSet();toast('Chiave salvata su questo dispositivo');};
+$('vrS').onclick=async()=>{const v=$('vrNew').value.trim();if(v.length<6){toast('Almeno 6 caratteri');return;}const old=D.settings.vrPassword;D.settings.vrPassword=v;
+  if(await publish('nuova password viewing room')){$('vrNew').value='';drawSet();}else D.settings.vrPassword=old;};
+$('mpS').onclick=async()=>{const v=$('mpNew').value;if(v.length<12){toast('Almeno 12 caratteri');return;}const old=MP;MP=v;
+  if(await publish('nuova password archivio')){$('mpNew').value='';toast('Password dell’archivio cambiata. Usa la nuova da ora in poi.');}else MP=old;};
+
+function route(){
+  if(!D)return;const h=location.hash.slice(1)||'opere';
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  let v='opere';
+  if(h.startsWith('o-')&&byId(h.slice(2))>=0){drawSheet(byId(h.slice(2)));v='scheda';}
+  else if(h.startsWith('modifica-')&&byId(h.slice(9))>=0){drawEdit(byId(h.slice(9)));v='modifica';}
+  else if(h==='nuova'){drawEdit(-1);v='modifica';}
+  else if(h==='vr'){v='vr';}
+  else if(h==='listino'){drawList();v='listino';}
+  else if(h==='impostazioni'){drawSet();v='impostazioni';}
+  else drawGrid();
+  $('v-'+v).classList.add('on');if(v==='vr')drawVR();
+  document.querySelectorAll('.top nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(v==='scheda'||v==='modifica'?'opere':v)));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('v-vr').classList.contains('on'))drawVR();},150);});
+
+// ---- unlock
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('le').textContent='';$('lb').disabled=true;$('lb').textContent='Apro…';
+  try{const txt=await fetchText('archivio/data.enc');D=await PC.dec(txt,$('lp').value);MP=$('lp').value;$('lock').hidden=true;$('app').hidden=false;route();}
+  catch(err){$('le').textContent=err.message==='nodata'?'Non trovo i dati dell’archivio.':'Password non corretta.';}
+  finally{$('lb').disabled=false;$('lb').textContent='Apri';}
+});
+}
+</script>
+</body>
+</html>

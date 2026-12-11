@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /ig/
+Disallow: /archivio/
+Disallow: /vr/
 
 Sitemap: https://pietrocatarinella.com/sitemap.xml

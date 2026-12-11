@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Viewing room — Pietro Catarinella</title>
+<link rel="stylesheet" href="../archivio/a.css?v=1">
+<style>
+.ov{position:fixed;inset:0;z-index:30;background:#fff;overflow-y:auto;display:none}
+.ov.on{display:block}
+.ov .x{position:sticky;top:0;display:flex;justify-content:flex-end;padding:12px max(4vw,16px);background:rgba(255,255,255,.95)}
+.ov .x button{min-height:44px;padding:8px 14px;border:1px solid var(--line);font-size:14px}
+.ov .sc{padding-top:0}
+.cta{margin-top:26px;font-size:15px}
+.cta a{word-break:break-all}
+</style>
+</head>
+<body>
+
+<section class="lock" id="lock">
+  <form id="lf">
+    <h1>Pietro Catarinella</h1>
+    <p>The Aftergaze — viewing room</p>
+    <input type="password" id="lp" autocomplete="current-password" placeholder="Password" required>
+    <p class="err" id="le"></p>
+    <button class="btn" type="submit" id="lb">Enter</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+<header class="top"><div class="wrap in">
+  <a class="name" href="#works">Pietro Catarinella <span>— Viewing room</span></a>
+  <nav><a href="#works" data-v="works">Works</a><a href="#price-list" data-v="price-list">Price list</a></nav>
+</div></header>
+
+<section class="view" id="v-works">
+  <div class="wrap hd"><h1 class="big">The Aftergaze<i id="sub"></i></h1></div>
+  <div class="line" id="line" tabindex="0" aria-label="Works"></div>
+  <div class="wrap vnav"><p class="note" style="margin:0">Works shown at true scale relative to one another. Tap a work for details.</p>
+    <div><button id="vp" aria-label="Previous work"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button id="vn" aria-label="Next work"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+
+<section class="view wrap" id="v-price-list">
+  <div class="ls">
+    <h1 class="big">Price list</h1>
+    <p class="sub" id="lSub"></p>
+    <table><thead><tr><th></th><th>Work</th><th class="hm">Medium</th><th>Price</th></tr></thead><tbody id="lt"></tbody></table>
+    <p class="foot">Pietro Catarinella · pietro.catarinella@gmail.com · pietrocatarinella.com</p>
+    <p class="act"><button class="btn" onclick="print()">Download PDF / Print</button></p>
+  </div>
+</section>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="sT">
+  <div class="x"><button id="ox">Close</button></div>
+  <div class="wrap"><div class="sc">
+    <div class="p"><img id="sImg" alt=""></div>
+    <div>
+      <h1 id="sT"></h1><p class="yr" id="sY"></p>
+      <dl class="d" id="sD"></dl>
+      <p class="cta">For enquiries: pietro.catarinella@gmail.com</p>
+    </div>
+  </div></div>
+</div>
+
+<script src="../archivio/c.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id),E=PC.esc;let D=null;
+const ss={get(){try{return sessionStorage.getItem('pc_vr')||''}catch(e){return ''}},set(v){try{sessionStorage.setItem('pc_vr',v)}catch(e){}}};
+const draw=()=>{PC.line($('line'),D.works,'../archivio/img/',true,',');};
+const list=()=>{$('lSub').textContent='Pietro Catarinella · The Aftergaze · available works · '+new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  $('lt').innerHTML=D.works.map(o=>`<tr><td><img src="../archivio/img/t/${E(o.img)}" alt=""></td><td class="t"><b>${E(o.t)}</b><span>${E(o.y)} · ${PC.dim(o)}</span></td><td class="hm">${E(o.tecEn)}</td><td>${PC.eur(o.prezzo,',')}</td></tr>`).join('');};
+const sheet=o=>{$('sImg').src='../archivio/img/f/'+o.img;$('sImg').alt=o.t;$('sT').textContent=o.t;$('sY').textContent=o.y;
+  $('sD').innerHTML=[['Medium',E(o.tecEn)],['Size',PC.dim(o)],['Series',E(o.serie||'The Aftergaze')],['Price',PC.eur(o.prezzo,',')]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('ov').classList.add('on');document.body.style.overflow='hidden';$('ox').focus();};
+const close=()=>{$('ov').classList.remove('on');document.body.style.overflow='';};
+$('ox').onclick=()=>{close();history.replaceState(null,'','#works');};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))$('ox').click();});
+$('vp').onclick=()=>PC.step($('line'),-1);$('vn').onclick=()=>PC.step($('line'),1);
+$('line').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')PC.step($('line'),-1);if(e.key==='ArrowRight')PC.step($('line'),1);});
+const route=()=>{if(!D)return;const h=location.hash.slice(1)||'works';
+  if(h.startsWith('o-')){const o=D.works.find(x=>x.id===h.slice(2));if(o){if(!$('v-works').classList.contains('on')&&!$('v-price-list').classList.contains('on'))show('works');sheet(o);return;}}
+  close();show(h==='price-list'?'price-list':'works');};
+const show=v=>{document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('v-'+v).classList.add('on');if(v==='works')draw();else list();
+  document.querySelectorAll('.top nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v));};
+addEventListener('hashchange',route);
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(D&&$('v-works').classList.contains('on'))draw();},150);});
+const open=async pw=>{const r=await fetch('data.enc?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('nodata');
+  D=await PC.dec(await r.text(),pw);ss.set(pw);$('sub').textContent='Available works'+(D.updated?' · updated '+D.updated:'');$('lock').hidden=true;$('app').hidden=false;route();};
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('le').textContent='';$('lb').disabled=true;
+  try{await open($('lp').value);}catch(err){$('le').textContent=err.message==='nodata'?'The viewing room is not available right now.':'Wrong password.';}finally{$('lb').disabled=false;}});
+if(ss.get())open(ss.get()).catch(()=>{});
+}
+</script>
+</body>
+</html>
