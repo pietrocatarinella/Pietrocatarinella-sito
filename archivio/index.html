@@ -125,10 +125,14 @@
     <h2>Viewing room per i collezionisti</h2>
     <p>Link: <a href="../vr/" target="_blank">pietrocatarinella.com/vr/</a> — password attuale:</p>
     <code class="pw" id="vrPw"></code>
-    <input id="vrNew" placeholder="Nuova password per la viewing room">
+    <input id="vrCur" type="password" placeholder="Password attuale dell'archivio (per conferma)" autocomplete="current-password">
+    <input id="vrNew" placeholder="Nuova password per la viewing room" autocomplete="off">
+    <input id="vrNew2" placeholder="Ripeti la nuova password" autocomplete="off">
     <p><button class="btn lite" id="vrS">Cambia password viewing room</button></p>
     <h2>Password dell'archivio</h2>
+    <input id="mpCur" type="password" placeholder="Password attuale" autocomplete="current-password">
     <input id="mpNew" type="password" placeholder="Nuova password (almeno 12 caratteri)" autocomplete="new-password">
+    <input id="mpNew2" type="password" placeholder="Ripeti la nuova password" autocomplete="new-password">
     <p><button class="btn lite" id="mpS">Cambia password archivio</button></p>
   </div>
 </section>
@@ -236,10 +240,22 @@ function drawList(){const L=D.works.filter(o=>o.stato==='Disponibile');
   $('lt').innerHTML=L.map(o=>`<tr><td><img src="img/t/${E(o.img)}" alt=""></td><td class="t"><b>${E(o.t)}</b><span>${E(o.y)} · ${PC.dim(o)}</span></td><td class="hm">${E(o.tecEn)}</td><td>${PC.eur(o.prezzo)}</td></tr>`).join('');}
 function drawSet(){$('tok').value=store.get('pc_tok');$('tokI').textContent=store.get('pc_tok')?'Chiave presente su questo dispositivo.':'Nessuna chiave: puoi consultare ma non salvare.';$('vrPw').textContent=D.settings.vrPassword;}
 $('tokS').onclick=()=>{store.set('pc_tok',$('tok').value.trim());drawSet();toast('Chiave salvata su questo dispositivo');};
-$('vrS').onclick=async()=>{const v=$('vrNew').value.trim();if(v.length<6){toast('Almeno 6 caratteri');return;}const old=D.settings.vrPassword;D.settings.vrPassword=v;
-  if(await publish('nuova password viewing room')){$('vrNew').value='';drawSet();}else D.settings.vrPassword=old;};
-$('mpS').onclick=async()=>{const v=$('mpNew').value;if(v.length<12){toast('Almeno 12 caratteri');return;}const old=MP;MP=v;
-  if(await publish('nuova password archivio')){$('mpNew').value='';toast('Password dell’archivio cambiata. Usa la nuova da ora in poi.');}else MP=old;};
+const clr=(...ids)=>ids.forEach(i=>$(i).value='');
+$('vrS').onclick=async()=>{const v=$('vrNew').value.trim();
+  if($('vrCur').value!==MP){toast('La password attuale dell’archivio non è corretta');return;}
+  if(v.length<6){toast('La nuova password deve avere almeno 6 caratteri');return;}
+  if(v!==$('vrNew2').value.trim()){toast('Le due nuove password non coincidono');return;}
+  if(!confirm('Cambiare la password della viewing room? Chi ha quella vecchia non potrà più entrare.'))return;
+  const old=D.settings.vrPassword;D.settings.vrPassword=v;
+  if(await publish('nuova password viewing room')){clr('vrCur','vrNew','vrNew2');drawSet();}else D.settings.vrPassword=old;};
+$('mpS').onclick=async()=>{const v=$('mpNew').value;
+  if($('mpCur').value!==MP){toast('La password attuale non è corretta');return;}
+  if(v.length<12){toast('La nuova password deve avere almeno 12 caratteri');return;}
+  if(v!==$('mpNew2').value){toast('Le due nuove password non coincidono');return;}
+  if(v===MP){toast('La nuova password è uguale a quella attuale');return;}
+  if(!confirm('Cambiare la password dell’archivio? Da ora servirà la nuova su tutti i dispositivi.'))return;
+  const old=MP;MP=v;
+  if(await publish('nuova password archivio')){clr('mpCur','mpNew','mpNew2');toast('Password dell’archivio cambiata. Usa la nuova da ora in poi.',6000);}else MP=old;};
 
 function route(){
   if(!D)return;const h=location.hash.slice(1)||'opere';
