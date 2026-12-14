@@ -20,8 +20,12 @@ const PC={
     const it=o.lang==='it',cap=s=>{s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);};
     const d=new Date().toLocaleDateString(it?'it-IT':'en-GB',{month:'long',year:'numeric'});
     let el=document.getElementById('cat');if(!el){el=document.createElement('div');el.id='cat';document.body.appendChild(el);}
-    el.innerHTML=`<section class="cv"><div><h1>Pietro Catarinella</h1><p class="s">The Aftergaze</p><p>${PC.esc(o.sub)} · ${d}</p></div><div>${o.prices?`<p class="nt">${it?'Prezzi in euro, soggetti a variazione.':'Prices in euro, subject to change.'}</p>`:''}<p class="ct">pietro.catarinella@gmail.com · pietrocatarinella.com</p></div></section>`+
-      L.map(w=>`<section class="pg"><img src="${o.img}f/${PC.esc(w.img)}" alt=""><div class="cp"><p>Pietro Catarinella</p><p><b>${PC.esc(w.t)}</b>, ${PC.esc(w.y)}</p><p>${PC.esc(cap(it?w.tec:w.tecEn))}, ${PC.dim(w)}</p>${o.prices?`<p>${PC.eur(w.prezzo,it?'.':',')}</p>`:''}</div></section>`).join('');
+    const F='"Helvetica Neue",Helvetica,Arial,sans-serif',cx=document.createElement('canvas').getContext('2d'),TW=110*96/25.4;
+    const fit=(s,wt)=>{cx.font=`${wt} 100px ${F}`;return (100*TW/cx.measureText(s).width).toFixed(2)+'px';};
+    const lines=[['Pietro Catarinella','n',500],['The Aftergaze','s',400],[o.sub,'s2',400],[cap(d),'s2',400]];
+    const foot='<p class="ft">pietro.catarinella@gmail.com<br>pietrocatarinella.com</p>';
+    el.innerHTML=`<section class="cv"><div class="ttl">${lines.map(([s,c,wt])=>`<p class="${c}" style="font-size:${fit(s,wt)};font-weight:${wt}">${PC.esc(s)}</p>`).join('')}</div></section>`+
+      L.map(w=>`<section class="pg"><img src="${o.img}f/${PC.esc(w.img)}" alt=""><div class="cp"><p><b>${PC.esc(w.t)}</b>, ${PC.esc(w.y)}</p><p>${PC.esc(cap(it?w.tec:w.tecEn))}, ${PC.dim(w)}</p>${o.prices?`<p>${PC.eur(w.prezzo,it?'.':',')}</p>`:''}</div>${foot}</section>`).join('');
     await Promise.all([...el.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
     document.body.classList.add('pcat');let ps=document.getElementById('catpg');if(!ps){ps=document.createElement('style');ps.id='catpg';document.head.appendChild(ps);}ps.textContent='@page{size:A4;margin:0}';
     const off=()=>{document.body.classList.remove('pcat');ps.textContent='';removeEventListener('afterprint',off);};addEventListener('afterprint',off);
