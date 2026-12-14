@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Archivio">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="a.css?v=1">
+<link rel="stylesheet" href="a.css?v=3">
 <style>
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:6px}
 .form label{display:block;font-size:13px;color:var(--mute)}
@@ -54,7 +54,7 @@
     <div><h1 class="big">Opere</h1><p id="cnt"></p></div>
     <div class="flt" id="flt"></div>
   </div>
-  <p style="margin:-8px 0 26px"><a class="btn" href="#nuova">+ Nuova opera</a></p>
+  <div class="catb" style="margin:-8px 0 26px"><a class="btn" href="#nuova">+ Nuova opera</a><button class="btn lite" id="catB">Scarica PDF</button><label><input type="checkbox" id="catP"> con prezzi</label></div>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -109,7 +109,7 @@
   <div class="ls">
     <h1 class="big">Listino</h1>
     <p class="sub" id="lSub"></p>
-    <p class="act top"><button class="btn" onclick="print()">Scarica PDF / Stampa</button></p>
+    <p class="act top"><button class="btn" onclick="PC.printList()">Scarica PDF / Stampa</button></p>
     <table><thead><tr><th></th><th>Opera</th><th class="hm">Tecnica</th><th>Prezzo</th></tr></thead><tbody id="lt"></tbody></table>
     <p class="foot">Prezzi in euro, soggetti a variazione. Pietro Catarinella · pietro.catarinella@gmail.com · pietrocatarinella.com</p>
   </div>
@@ -140,7 +140,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="c.js?v=1"></script>
+<script src="c.js?v=2"></script>
 <script>
 {
 const REPO='pietrocatarinella/pietrocatarinella-sito',API='https://api.github.com/repos/'+REPO+'/contents/';
@@ -184,6 +184,7 @@ function drawGrid(){
   $('grid').innerHTML=L.map(o=>`<a class="card" href="#o-${E(o.id)}"><div class="p"><img src="img/t/${E(o.img)}" alt="${E(o.t)}" loading="lazy"></div><h3>${E(o.t)}</h3><p><span>${PC.dim(o)}</span><span>${E(o.stato)}</span></p></a>`).join('')||'<p class="note">Nessuna opera in questo stato.</p>';
   $('flt').innerHTML=['Tutte',...STATI].map(s=>`<button aria-pressed="${s===filt}" data-s="${s}">${s}</button>`).join('');
 }
+$('catB').onclick=()=>{const L=D.works.filter(o=>filt==='Tutte'||o.stato===filt);if(!L.length)return toast('Nessuna opera da mettere nel PDF');toast('Preparo il PDF…');PC.catalog(L,{img:'img/',lang:'it',prices:$('catP').checked,sub:filt==='Tutte'?'Opere':filt==='Disponibile'?'Opere disponibili':filt});};
 $('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filt=b.dataset.s;drawGrid();}});
 const caption=o=>`${o.t}, ${o.y}\n${o.tecEn.charAt(0).toUpperCase()+o.tecEn.slice(1)}, ${PC.dim(o)}\nFrom the series ${o.serie}`;
 function drawSheet(i){

@@ -15,6 +15,19 @@ const PC={
   eur(n,sep){return n?'€ '+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,sep||'.'):'—';},
   // suggested price: coefficient by size (base + height), rounded to 100
   price(h,w){const s=(+h)+(+w);const k=s<=80?2:s<=120?1.7:s<=200?1.5:1.3;return Math.round(s*10*k/100)*100;},
+  // printable catalogue: cover + one work per page (large image), then print/save as PDF
+  async catalog(L,o){
+    const it=o.lang==='it',cap=s=>{s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);};
+    const d=new Date().toLocaleDateString(it?'it-IT':'en-GB',{month:'long',year:'numeric'});
+    let el=document.getElementById('cat');if(!el){el=document.createElement('div');el.id='cat';document.body.appendChild(el);}
+    el.innerHTML=`<section class="cv"><div><h1>Pietro Catarinella</h1><p class="s">The Aftergaze</p><p>${PC.esc(o.sub)} · ${d}</p></div><div>${o.prices?`<p class="nt">${it?'Prezzi in euro, soggetti a variazione.':'Prices in euro, subject to change.'}</p>`:''}<p class="ct">pietro.catarinella@gmail.com · pietrocatarinella.com</p></div></section>`+
+      L.map(w=>`<section class="pg"><div class="im"><img src="${o.img}f/${PC.esc(w.img)}" alt=""></div><div class="cp"><p><b>${PC.esc(w.t)}</b>, ${PC.esc(w.y)}</p><p>${PC.esc(cap(it?w.tec:w.tecEn))}, ${PC.dim(w)}</p>${o.prices?`<p>${PC.eur(w.prezzo,it?'.':',')}</p>`:''}</div><p class="ft">Pietro Catarinella · The Aftergaze</p></section>`).join('');
+    await Promise.all([...el.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+    document.body.classList.add('pcat');
+    const off=()=>{document.body.classList.remove('pcat');removeEventListener('afterprint',off);};addEventListener('afterprint',off);
+    print();
+  },
+  printList(){document.body.classList.remove('pcat');print();},
   // works in a row, each at true scale relative to the others
   line(el,L,img,showPrice,sep){
     const max=Math.max(1,...L.map(o=>+o.h));const H=Math.max(240,Math.min(innerHeight*0.58,620));const k=H/max;

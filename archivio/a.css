@@ -99,3 +99,19 @@ dl.d dt{color:var(--mute)}
   @page{margin:16mm}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* printable catalogue */
+#cat{display:none}
+.catb{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.catb label{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center}
+@media print{
+  body.pcat>*:not(#cat){display:none!important}
+  body.pcat #cat{display:block}
+  #cat section{height:262mm;display:flex;flex-direction:column;break-after:page;page-break-after:always;font-size:10.5pt}
+  #cat .cv{justify-content:space-between}#cat .cv>div:first-child{margin-top:70mm}#cat .nt{margin-bottom:2pt}
+  #cat .cv h1{font-size:30pt;font-weight:400;margin:0 0 4pt}#cat .cv .s{font-size:16pt;margin:0 0 18pt}#cat .cv p{margin:0}
+  #cat .ct,#cat .ft,#cat .nt{color:#777;font-size:8.5pt;margin:0}
+  #cat .im{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  #cat .im img{max-width:100%;max-height:205mm;width:auto;height:auto;object-fit:contain}
+  #cat .cp{margin:8mm 0 6mm}#cat .cp p{margin:0 0 2pt}
+  #cat section:last-of-type{break-after:auto;page-break-after:auto}
+}

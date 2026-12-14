@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Viewing room — Pietro Catarinella</title>
-<link rel="stylesheet" href="../archivio/a.css?v=1">
+<link rel="stylesheet" href="../archivio/a.css?v=3">
 <style>
 .ov{position:fixed;inset:0;z-index:30;background:#fff;overflow-y:auto;display:none}
 .ov.on{display:block}
@@ -37,7 +37,7 @@
 <section class="view" id="v-works">
   <div class="wrap hd"><h1 class="big">The Aftergaze<i id="sub"></i></h1></div>
   <div class="line" id="line" tabindex="0" aria-label="Works"></div>
-  <div class="wrap vnav"><p class="note" style="margin:0">Works shown at true scale relative to one another. Tap a work for details.</p>
+  <div class="wrap vnav"><div><p class="note" style="margin:0 0 10px">Works shown at true scale relative to one another. Tap a work for details.</p><button class="btn lite" id="catB">Download PDF</button></div>
     <div><button id="vp" aria-label="Previous work"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button id="vn" aria-label="Next work"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></div>
   </div>
 </section>
@@ -46,7 +46,7 @@
   <div class="ls">
     <h1 class="big">Price list</h1>
     <p class="sub" id="lSub"></p>
-    <p class="act top"><button class="btn" onclick="print()">Download PDF / Print</button></p>
+    <p class="act top"><button class="btn" onclick="PC.printList()">Download PDF / Print</button></p>
     <table><thead><tr><th></th><th>Work</th><th class="hm">Medium</th><th>Price</th></tr></thead><tbody id="lt"></tbody></table>
     <p class="foot">Prices in euro, subject to change. Pietro Catarinella · pietro.catarinella@gmail.com · pietrocatarinella.com</p>
   </div>
@@ -65,7 +65,7 @@
   </div></div>
 </div>
 
-<script src="../archivio/c.js?v=1"></script>
+<script src="../archivio/c.js?v=2"></script>
 <script>
 {
 const $=id=>document.getElementById(id),E=PC.esc;let D=null;
@@ -79,6 +79,7 @@ const sheet=o=>{$('sImg').src='../archivio/img/f/'+o.img;$('sImg').alt=o.t;$('sT
 const close=()=>{$('ov').classList.remove('on');document.body.style.overflow='';};
 $('ox').onclick=()=>{close();history.replaceState(null,'','#works');};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))$('ox').click();});
+$('catB').onclick=()=>PC.catalog(D.works,{img:'../archivio/img/',lang:'en',prices:true,sub:'Available works'});
 $('vp').onclick=()=>PC.step($('line'),-1);$('vn').onclick=()=>PC.step($('line'),1);
 $('line').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')PC.step($('line'),-1);if(e.key==='ArrowRight')PC.step($('line'),1);});
 const route=()=>{if(!D)return;const h=location.hash.slice(1)||'works';
