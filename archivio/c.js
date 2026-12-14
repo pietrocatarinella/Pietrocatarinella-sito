@@ -22,9 +22,9 @@ const PC={
     let el=document.getElementById('cat');if(!el){el=document.createElement('div');el.id='cat';document.body.appendChild(el);}
     const F='"Helvetica Neue",Helvetica,Arial,sans-serif',cx=document.createElement('canvas').getContext('2d'),TW=110*96/25.4;
     const fit=(s,wt)=>{cx.font=`${wt} 100px ${F}`;return (100*TW/cx.measureText(s).width).toFixed(2)+'px';};
-    const lines=[['Pietro Catarinella','n',500],['The Aftergaze','s',400],[o.sub,'s2',400],[cap(d),'s2',400]];
-    const foot='<p class="ft">pietro.catarinella@gmail.com<br>pietrocatarinella.com</p>';
-    el.innerHTML=`<section class="cv"><div class="ttl">${lines.map(([s,c,wt])=>`<p class="${c}" style="font-size:${fit(s,wt)};font-weight:${wt}">${PC.esc(s)}</p>`).join('')}</div></section>`+
+    const lines=[['Pietro Catarinella','n',500],['The Aftergaze','s',200]];
+    const foot='<p class="ft">www.pietrocatarinella.com</p>';
+    el.innerHTML=`<section class="cv"><div class="ttl">${lines.map(([s,c,wt])=>`<p class="${c}" style="font-size:${fit(s,wt)};font-weight:${wt}">${PC.esc(s)}</p>`).join('')}<p class="s2">${PC.esc(o.sub)} · ${PC.esc(cap(d))}</p></div></section>`+
       L.map(w=>`<section class="pg"><img src="${o.img}f/${PC.esc(w.img)}" alt=""><div class="cp"><p><b>${PC.esc(w.t)}</b>, ${PC.esc(w.y)}</p><p>${PC.esc(cap(it?w.tec:w.tecEn))}, ${PC.dim(w)}</p>${o.prices?`<p>${PC.eur(w.prezzo,it?'.':',')}</p>`:''}</div>${foot}</section>`).join('');
     await Promise.all([...el.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
     document.body.classList.add('pcat');let ps=document.getElementById('catpg');if(!ps){ps=document.createElement('style');ps.id='catpg';document.head.appendChild(ps);}ps.textContent='@page{size:A4;margin:0}';
