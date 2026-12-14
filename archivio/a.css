@@ -104,10 +104,10 @@ dl.d dt{color:var(--mute)}
 #cat{display:none}
 .catb{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.catb label{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center}
 @media print{
-  body.pcat{margin:0;padding:0;background:#eee}
+  body.pcat{margin:0;padding:0;background:#fafafa}
   body.pcat>*:not(#cat){display:none!important}
   body.pcat #cat{display:block}
-  #cat section{position:relative;width:210mm;height:296.5mm;overflow:hidden;break-after:page;page-break-after:always;background:#eee;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cat section{position:relative;width:210mm;height:296.5mm;overflow:hidden;break-after:page;page-break-after:always;background:#fafafa;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #cat section:last-child{break-after:auto;page-break-after:auto}
   #cat .cv{display:flex;flex-direction:column;justify-content:space-between;padding:18mm;box-sizing:border-box}
   #cat .cv>div:first-child{margin-top:80mm}

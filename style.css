@@ -159,7 +159,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
 .lb{touch-action:pinch-zoom}
 
 .mk{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:center;pointer-events:none}
-.lb{background:#eeeeee}
+.lb{background:#fafafa}
 
 /* the widest work (Wink, 167 cm) must fit the screen width: cap the wall height */
 @media(max-width:760px){.slide{--h:min(clamp(380px,calc(100svh - 60px - 100px),900px),calc((100vw - 32px) * 1.45))}}
