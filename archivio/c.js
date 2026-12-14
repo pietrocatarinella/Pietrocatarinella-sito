@@ -32,7 +32,7 @@ const PC={
   line(el,L,img,showPrice,sep){
     const max=Math.max(1,...L.map(o=>+o.h));const H=Math.max(240,Math.min(innerHeight*0.58,620));const k=H/max;
     el.style.setProperty('--H',H+'px');
-    el.innerHTML=L.map(o=>`<figure><div class="fr"><a href="#o-${PC.esc(o.id)}"><img src="${img}t/${PC.esc(o.img)}" alt="${PC.esc(o.t)}" style="height:${Math.round(o.h*k)}px;width:${Math.round(o.w*k)}px" loading="lazy"></a></div><figcaption><b>${PC.esc(o.t)}</b>, ${PC.esc(o.y)}<span>${PC.esc(o.tecEn)}, ${PC.dim(o)}</span>${showPrice?`<span>${PC.eur(o.prezzo,sep)}</span>`:''}</figcaption></figure>`).join('');
+    el.innerHTML=L.map(o=>`<figure><div class="fr"><a href="#o-${PC.esc(o.id)}"><img src="${img}t/${PC.esc(o.img)}" alt="${PC.esc(o.t)}" style="height:${Math.round(o.h*k)}px;width:auto" loading="lazy"></a></div><figcaption><b>${PC.esc(o.t)}</b>, ${PC.esc(o.y)}<span>${PC.esc(o.tecEn)}, ${PC.dim(o)}</span>${showPrice?`<span>${PC.eur(o.prezzo,sep)}</span>`:''}</figcaption></figure>`).join('');
   },
   step(el,d){const f=[...el.children],c=el.scrollLeft+el.clientWidth/2;let i=f.findIndex(x=>x.offsetLeft+x.offsetWidth/2>=c-2);if(i<0)i=f.length-1;
     const t=f[Math.max(0,Math.min(f.length-1,i+d))];t&&el.scrollTo({left:t.offsetLeft+t.offsetWidth/2-el.clientWidth/2,behavior:'smooth'});}
