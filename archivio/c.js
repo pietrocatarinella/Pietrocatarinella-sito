@@ -21,7 +21,7 @@ const PC={
     const d=new Date().toLocaleDateString(it?'it-IT':'en-GB',{month:'long',year:'numeric'});
     let el=document.getElementById('cat');if(!el){el=document.createElement('div');el.id='cat';document.body.appendChild(el);}
     el.innerHTML=`<section class="cv"><div><h1>Pietro Catarinella</h1><p class="s">The Aftergaze</p><p>${PC.esc(o.sub)} · ${d}</p></div><div>${o.prices?`<p class="nt">${it?'Prezzi in euro, soggetti a variazione.':'Prices in euro, subject to change.'}</p>`:''}<p class="ct">pietro.catarinella@gmail.com · pietrocatarinella.com</p></div></section>`+
-      L.map(w=>`<section class="pg"><div class="im"><img src="${o.img}f/${PC.esc(w.img)}" alt=""></div><div class="cp"><p><b>${PC.esc(w.t)}</b>, ${PC.esc(w.y)}</p><p>${PC.esc(cap(it?w.tec:w.tecEn))}, ${PC.dim(w)}</p>${o.prices?`<p>${PC.eur(w.prezzo,it?'.':',')}</p>`:''}</div><p class="ft">Pietro Catarinella · The Aftergaze</p></section>`).join('');
+      L.map(w=>`<section class="pg"><div class="im"><img src="${o.img}f/${PC.esc(w.img)}" alt=""></div><div class="cp"><p>Pietro Catarinella</p><p><b>${PC.esc(w.t)}</b>, ${PC.esc(w.y)}</p><p>${PC.esc(cap(it?w.tec:w.tecEn))}, ${PC.dim(w)}</p>${o.prices?`<p>${PC.eur(w.prezzo,it?'.':',')}</p>`:''}</div></section>`).join('');
     await Promise.all([...el.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
     document.body.classList.add('pcat');
     const off=()=>{document.body.classList.remove('pcat');removeEventListener('afterprint',off);};addEventListener('afterprint',off);
