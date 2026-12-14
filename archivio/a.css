@@ -89,7 +89,7 @@ dl.d dt{color:var(--mute)}
 .ls td img{max-width:none;width:64px;height:64px;object-fit:contain;background:var(--panel);padding:6px}
 .ls .t b{display:block}.ls .t span{color:var(--mute);font-size:14px}
 .ls .foot{margin-top:22px;font-size:13px;color:var(--mute)}
-.ls .act{margin-top:28px}
+.ls .act{margin-top:28px}.act.top{margin:0 0 28px}
 @media(max-width:600px){.ls td img{width:48px;height:48px}.ls .hm{display:none}}
 @media print{
   .top,.noprint,.ls .act{display:none!important}
