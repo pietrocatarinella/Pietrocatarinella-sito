@@ -21,13 +21,13 @@ const PC={
     const d=new Date().toLocaleDateString(it?'it-IT':'en-GB',{month:'long',year:'numeric'});
     let el=document.getElementById('cat');if(!el){el=document.createElement('div');el.id='cat';document.body.appendChild(el);}
     el.innerHTML=`<section class="cv"><div><h1>Pietro Catarinella</h1><p class="s">The Aftergaze</p><p>${PC.esc(o.sub)} · ${d}</p></div><div>${o.prices?`<p class="nt">${it?'Prezzi in euro, soggetti a variazione.':'Prices in euro, subject to change.'}</p>`:''}<p class="ct">pietro.catarinella@gmail.com · pietrocatarinella.com</p></div></section>`+
-      L.map(w=>`<section class="pg"><div class="im"><img src="${o.img}f/${PC.esc(w.img)}" alt=""></div><div class="cp"><p>Pietro Catarinella</p><p><b>${PC.esc(w.t)}</b>, ${PC.esc(w.y)}</p><p>${PC.esc(cap(it?w.tec:w.tecEn))}, ${PC.dim(w)}</p>${o.prices?`<p>${PC.eur(w.prezzo,it?'.':',')}</p>`:''}</div></section>`).join('');
+      L.map(w=>`<section class="pg"><img src="${o.img}f/${PC.esc(w.img)}" alt=""><div class="cp"><p>Pietro Catarinella</p><p><b>${PC.esc(w.t)}</b>, ${PC.esc(w.y)}</p><p>${PC.esc(cap(it?w.tec:w.tecEn))}, ${PC.dim(w)}</p>${o.prices?`<p>${PC.eur(w.prezzo,it?'.':',')}</p>`:''}</div></section>`).join('');
     await Promise.all([...el.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
-    document.body.classList.add('pcat');
-    const off=()=>{document.body.classList.remove('pcat');removeEventListener('afterprint',off);};addEventListener('afterprint',off);
+    document.body.classList.add('pcat');let ps=document.getElementById('catpg');if(!ps){ps=document.createElement('style');ps.id='catpg';document.head.appendChild(ps);}ps.textContent='@page{size:A4;margin:0}';
+    const off=()=>{document.body.classList.remove('pcat');ps.textContent='';removeEventListener('afterprint',off);};addEventListener('afterprint',off);
     print();
   },
-  printList(){document.body.classList.remove('pcat');print();},
+  printList(){document.body.classList.remove('pcat');const ps=document.getElementById('catpg');if(ps)ps.textContent='';print();},
   // works in a row, each at true scale relative to the others
   line(el,L,img,showPrice,sep){
     const max=Math.max(1,...L.map(o=>+o.h));const H=Math.max(240,Math.min(innerHeight*0.58,620));const k=H/max;
