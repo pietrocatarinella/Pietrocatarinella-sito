@@ -102,17 +102,20 @@ const W=[
  ["wall_02_04_Do_It_Again_2026.jpg", 637, "04_Do_It_Again_2026.jpg", "Graft Taking", "oil on linen, 100×60 cm, 2026", []],
  ["wall_03_12_Oral_Transmission_2026.jpg", 753, "12_Oral_Transmission_2026.jpg", "Oral Transmission", "oil on linen, 75×50 cm, 2026", []],
  ["wall_04_05_Wink_2026.jpg", 1576, "05_Wink_2026.jpg", "Wink", "oil on linen, 100×167 cm, 2026", ["06_Wink_2026_detail_1.jpg", "07_Wink_2026_detail_2.jpg"]],
- ["wall_05_13_Eclipse_2026.jpg", 1029, "13_Eclipse_2026.jpg", "Eclipse", "oil on linen, 80×80 cm, 2026", ["14_Eclipse_2026_detail.jpg"]],
- ["wall_06_11_Two_and_a_Half_Self-Portraits_2026.jpg", 1012, "11_Two_and_a_Half_Self-Portraits_2026.jpg", "Two and a Half Self-Portraits", "oil on linen, 167×100 cm, 2026", []],
  ["wall_07_10_Blind_Mans_Bluff_2026.jpg", 1093, "10_Blind_Mans_Bluff_2026.jpg", "Blind Man's Bluff", "oil on linen, 100×100 cm, 2026", []],
- ["wall_08_16_Untitled_Nativity_2026.jpg", 1270, "16_Untitled_Nativity_2026.jpg", "Untitled Nativity", "oil on linen, 70×100 cm, 2026", ["17_Untitled_Nativity_2026_detail.jpg"]],
- ["wall_09_15_Latecomer_2026.jpg", 930, "15_Latecomer_2026.jpg", "Latecomer", "oil on linen, 100×70 cm, 2026", []],
- ["wall_10_18_Never_Happened_2026.jpg", 945, "18_Never_Happened_2026.jpg", "Never Happened", "oil on linen, 50×50 cm, 2026", []],
+ ["wall_06_11_Two_and_a_Half_Self-Portraits_2026.jpg", 1012, "11_Two_and_a_Half_Self-Portraits_2026.jpg", "Two and a Half Self-Portraits", "oil on linen, 167×100 cm, 2026", []],
  ["wall_11_d03479e8-image.jpg", 1349, "03_Why_Im_fire_he_replied_2026.jpg", "“Why, I'm fire,” he replied", "oil on linen, 100×100 cm, 2026", []],
- ["wall_12_08_Documentation_2026.jpg", 887, "08_Documentation_2026.jpg", "Documentation", "oil on linen, 100×70 cm, 2026", ["09_Documentation_2026_detail.jpg"]]
+ ["wall_12_08_Documentation_2026.jpg", 887, "08_Documentation_2026.jpg", "Documentation", "oil on linen, 100×70 cm, 2026", ["09_Documentation_2026_detail.jpg"]],
+ ["wall_05_13_Eclipse_2026.jpg", 1029, "13_Eclipse_2026.jpg", "Eclipse", "oil on linen, 80×80 cm, 2026", ["14_Eclipse_2026_detail.jpg"]],
+ ["wall_09_15_Latecomer_2026.jpg", 930, "15_Latecomer_2026.jpg", "Latecomer", "oil on linen, 100×70 cm, 2026", []],
+ ["wall_08_16_Untitled_Nativity_2026.jpg", 1270, "16_Untitled_Nativity_2026.jpg", "Untitled Nativity", "oil on linen, 70×100 cm, 2026", ["17_Untitled_Nativity_2026_detail.jpg"]],
+ ["wall_21_2026_eye.jpg", 871, "21_2026_eye.jpg", "", "oil on linen, 100×60 cm, 2026", []],
+ ["wall_10_18_Never_Happened_2026.jpg", 945, "18_Never_Happened_2026.jpg", "Never Happened", "oil on linen, 50×50 cm, 2026", []],
+ ["wall_20_2026_pomegranate.jpg", 1164, "20_2026_pomegranate.jpg", "", "oil on linen, 110×110 cm, 2026", []],
+ ["wall_22_2026_sheep.jpg", 988, "22_2026_sheep.jpg", "", "oil on linen, 100×80 cm, 2026", []]
 ];
-const FR=[0.3313, 0.5479, 0.3861, 0.6162, 0.452, 0.5747, 0.5319, 0.4577, 0.4375, 0.3077, 0.431, 0.459]; // painting width / slide width
-const CX=[0.5337, 0.4977, 0.3861, 0.5092, 0.5056, 0.5603, 0.4069, 0.5103, 0.575, 0.3569, 0.5582, 0.5738]; // painting centre / slide width
+const FR=[0.3313, 0.5479, 0.3861, 0.6162, 0.5319, 0.5747, 0.431, 0.459, 0.452, 0.4375, 0.4577, 0.403, 0.3077, 0.5533, 0.4737]; // painting width / slide width
+const CX=[0.5337, 0.4977, 0.3861, 0.5092, 0.4069, 0.5603, 0.5582, 0.5738, 0.5056, 0.575, 0.5103, 0.5, 0.3569, 0.5, 0.5]; // painting centre / slide width
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tr=document.getElementById('track');
@@ -126,7 +129,7 @@ const mod=k=>((k%n)+n)%n;
 const posK=k=>Math.floor(k/n)*L+cum[mod(k)];
 const live=new Map();
 const make=k=>{const i=mod(k),[f,,,t,m]=W[i];const el=document.createElement('figure');el.className='slide';el.dataset.k=k;
-  el.style.width=(Math.ceil(widths[i])+2)+'px';el.innerHTML=`<div class="im"><img src="${(H*(window.devicePixelRatio||1)>1550)?'wall2x':'wall'}/${f}?v=20261204h" alt="${esc(t)}, Pietro Catarinella, ${esc(m)}" draggable="false" decoding="async"></div>`;rail.appendChild(el);return el;};
+  el.style.width=(Math.ceil(widths[i])+2)+'px';el.innerHTML=`<div class="im"><img src="${(H*(window.devicePixelRatio||1)>1550)?'wall2x':'wall'}/${f}?v=20261204h" alt="${t?esc(t)+', ':''}Pietro Catarinella, ${esc(m)}" draggable="false" decoding="async"></div>`;rail.appendChild(el);return el;};
 const vw=()=>tr.clientWidth;
 const render=()=>{const a=-x-vw()*0.75,b=-x+vw()*1.75;
   // first k whose right edge passes a
@@ -158,7 +161,7 @@ tr.addEventListener('touchend',endT);tr.addEventListener('touchcancel',endT);
 tr.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();cancelAnimationFrame(raf);setX(x-e.deltaX);},{passive:false});
 // lightbox
 const lb=document.getElementById('lb'),lbs=document.getElementById('lbs'),li=lbs.querySelector('img');let last=null;
-const open=(i,el)=>{last=el;const[,,o,t,m]=W[i];lb.classList.remove('zoom');li.src='full/'+o;li.alt=t+', Pietro Catarinella, '+m;document.getElementById('lcap').innerHTML='<b>'+esc(t)+'</b>, '+esc(m);lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus();};
+const open=(i,el)=>{last=el;const[,,o,t,m]=W[i];lb.classList.remove('zoom');li.src='full/'+o;li.alt=(t?t+', ':'')+'Pietro Catarinella, '+m;document.getElementById('lcap').innerHTML=(t?'<b>'+esc(t)+'</b>, ':'')+esc(m);lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus();};
 const close=()=>{lb.classList.remove('on','zoom');document.body.style.overflow='';li.removeAttribute('src');if(last)last.focus();};
 lb.querySelector('.x').onclick=close;
 lbs.addEventListener('click',close);
