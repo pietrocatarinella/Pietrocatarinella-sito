@@ -341,3 +341,5 @@ body.lbon>header,body.lbon>main,body.lbon>footer{visibility:hidden}
 .lb .x:focus:not(:focus-visible){outline:none}
 .lcap{z-index:2}
 .lb .x{outline:none}.lb .x:focus-visible{text-decoration:underline}
+/* no pinch-zoom on the wall gallery: zoom is only in the full view */
+.car,.track{touch-action:pan-y}
