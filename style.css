@@ -333,3 +333,11 @@ body.lbon>header,body.lbon>main,body.lbon>footer{visibility:hidden}
 .lbs img{transform-origin:0 0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 .lb.zoomed .lbs img{box-shadow:none;cursor:grab}
 .lb.zoomed .lcap{visibility:hidden}
+/* full view at full page: the white of the photo continues into the page, Close floats on top */
+.lb{background:#f9f9f9}
+.lbs{inset:0}
+.lbs img{max-width:100%;max-height:100%;box-shadow:none}
+.lb .x{z-index:2;top:max(8px,env(safe-area-inset-top))}
+.lb .x:focus:not(:focus-visible){outline:none}
+.lcap{z-index:2}
+.lb .x{outline:none}.lb .x:focus-visible{text-decoration:underline}
