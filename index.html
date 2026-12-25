@@ -129,7 +129,7 @@ const mod=k=>((k%n)+n)%n;
 const posK=k=>Math.floor(k/n)*L+cum[mod(k)];
 const live=new Map();
 const make=k=>{const i=mod(k),[f,,,t,m]=W[i];const el=document.createElement('figure');el.className='slide';el.dataset.k=k;
-  el.style.width=(Math.ceil(widths[i])+2)+'px';el.innerHTML=`<div class="im"><img src="${(H*(window.devicePixelRatio||1)>1550)?'wall2x':'wall'}/${f}?v=20261225k" alt="${t?esc(t)+', ':''}Pietro Catarinella, ${esc(m)}" draggable="false" decoding="async"></div>`;rail.appendChild(el);return el;};
+  el.style.width=(Math.ceil(widths[i])+2)+'px';el.innerHTML=`<div class="im"><img src="${(H*(window.devicePixelRatio||1)>1550)?'wall2x':'wall'}/${f}?v=20261225m" alt="${t?esc(t)+', ':''}Pietro Catarinella, ${esc(m)}" draggable="false" decoding="async"></div>`;rail.appendChild(el);return el;};
 const vw=()=>tr.clientWidth;
 const render=()=>{const a=-x-vw()*0.75,b=-x+vw()*1.75;
   // first k whose right edge passes a
@@ -162,7 +162,7 @@ tr.addEventListener('touchend',endT);tr.addEventListener('touchcancel',endT);
 tr.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();cancelAnimationFrame(raf);setX(x-e.deltaX);},{passive:false});
 // lightbox
 const lb=document.getElementById('lb'),lbs=document.getElementById('lbs'),li=lbs.querySelector('img');let last=null;
-const open=(i,el)=>{last=el;const[,,o,t,m]=W[i];lb.classList.remove('zoom');li.decoding='async';li.src='full/'+o+'?v=20261225k';li.alt=(t?t+', ':'')+'Pietro Catarinella, '+m;document.getElementById('lcap').innerHTML=(t?'<b>'+esc(t)+'</b>, ':'')+esc(m);lb.classList.add('on');document.body.classList.add('lbon');document.body.style.overflow='hidden';zr();lb.querySelector('.x').focus();};
+const open=(i,el)=>{last=el;const[,,o,t,m]=W[i];lb.classList.remove('zoom');li.decoding='async';li.src='full/'+o+'?v=20261225m';li.alt=(t?t+', ':'')+'Pietro Catarinella, '+m;document.getElementById('lcap').innerHTML=(t?'<b>'+esc(t)+'</b>, ':'')+esc(m);lb.classList.add('on');document.body.classList.add('lbon');document.body.style.overflow='hidden';zr();lb.querySelector('.x').focus();};
 const close=()=>{lb.classList.remove('on','zoom');document.body.classList.remove('lbon');document.body.style.overflow='';zr();li.removeAttribute('src');if(last)last.focus();if(rzP){rzP=false;relayout();}};
 lb.querySelector('.x').onclick=close;
 // zoom inside the full view: pinch, drag, double tap; the image alone is transformed, not the whole page
