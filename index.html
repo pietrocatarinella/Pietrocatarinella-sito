@@ -6,13 +6,19 @@
 <title>Pietro Catarinella — The Aftergaze</title>
 <link rel="canonical" href="https://pietrocatarinella.com/">
 <meta name="description" content="Pietro Catarinella (Rome, 1983), artist based in Milan. The Aftergaze: oil paintings on linen, 2026.">
-<link rel="stylesheet" href="style.css?v=20261224c">
+<link rel="stylesheet" href="style.css?v=20261226n">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pietro Catarinella","jobTitle":"Artist","birthPlace":"Rome","homeLocation":"Milan","url":"https://www.pietrocatarinella.com","sameAs":["https://www.instagram.com/pietro_catarinella_/"]}</script>
 </head>
 <body>
 <header class="mast wrap">
   <h1 class="who">Pietro Catarinella</h1>
+  <nav class="mnav" aria-label="Sections"><a href="#text">Text</a><a href="#about">Bio</a><a href="#cv">CV</a><a href="#archive">Archive</a><a href="#contact">Contact</a></nav>
 </header>
+<script>
+(function(){var m=document.querySelector('.mast');function fit(){document.documentElement.style.setProperty('--mh',m.offsetHeight+'px');}
+fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
+var cv=document.querySelector('.mnav a[href="#cv"]');if(cv)cv.addEventListener('click',function(){var c=document.getElementById('cvbody'),b=document.querySelector('.tog');if(c&&c.hidden&&b)b.click();});})();
+</script>
 
 <main class="wrap">
   <section class="car" id="works" aria-label="Works" aria-roledescription="carousel">
@@ -129,7 +135,7 @@ const mod=k=>((k%n)+n)%n;
 const posK=k=>Math.floor(k/n)*L+cum[mod(k)];
 const live=new Map();
 const make=k=>{const i=mod(k),[f,,,t,m]=W[i];const el=document.createElement('figure');el.className='slide';el.dataset.k=k;
-  el.style.width=(Math.ceil(widths[i])+2)+'px';el.innerHTML=`<div class="im"><img src="${(H*(window.devicePixelRatio||1)>1550)?'wall2x':'wall'}/${f}?v=20261226a" alt="${t?esc(t)+', ':''}Pietro Catarinella, ${esc(m)}" draggable="false" decoding="async"></div>`;rail.appendChild(el);return el;};
+  el.style.width=(Math.ceil(widths[i])+2)+'px';el.innerHTML=`<div class="im"><img src="${(H*(window.devicePixelRatio||1)>1550)?'wall2x':'wall'}/${f}?v=20261226b" alt="${t?esc(t)+', ':''}Pietro Catarinella, ${esc(m)}" draggable="false" decoding="async"></div>`;rail.appendChild(el);return el;};
 const vw=()=>tr.clientWidth;
 const render=()=>{const a=-x-vw()*0.75,b=-x+vw()*1.75;
   // first k whose right edge passes a
@@ -162,7 +168,7 @@ tr.addEventListener('touchend',endT);tr.addEventListener('touchcancel',endT);
 tr.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();cancelAnimationFrame(raf);setX(x-e.deltaX);},{passive:false});
 // lightbox
 const lb=document.getElementById('lb'),lbs=document.getElementById('lbs'),li=lbs.querySelector('img');let last=null;
-const open=(i,el)=>{last=el;const[,,o,t,m]=W[i];lb.classList.remove('zoom');li.decoding='async';li.src='full/'+o+'?v=20261226a';li.alt=(t?t+', ':'')+'Pietro Catarinella, '+m;document.getElementById('lcap').innerHTML=(t?'<b>'+esc(t)+'</b>, ':'')+esc(m);lb.classList.add('on');document.body.classList.add('lbon');document.body.style.overflow='hidden';zr();lb.querySelector('.x').focus();};
+const open=(i,el)=>{last=el;const[,,o,t,m]=W[i];lb.classList.remove('zoom');li.decoding='async';li.src='full/'+o+'?v=20261226b';li.alt=(t?t+', ':'')+'Pietro Catarinella, '+m;document.getElementById('lcap').innerHTML=(t?'<b>'+esc(t)+'</b>, ':'')+esc(m);lb.classList.add('on');document.body.classList.add('lbon');document.body.style.overflow='hidden';zr();lb.querySelector('.x').focus();};
 const close=()=>{lb.classList.remove('on','zoom');document.body.classList.remove('lbon');document.body.style.overflow='';zr();li.removeAttribute('src');if(last)last.focus();if(rzP){rzP=false;relayout();}};
 lb.querySelector('.x').onclick=close;
 // zoom inside the full view: pinch, drag, double tap; the image alone is transformed, not the whole page

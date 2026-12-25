@@ -343,3 +343,18 @@ body.lbon>header,body.lbon>main,body.lbon>footer{visibility:hidden}
 .lb .x{outline:none}.lb .x:focus-visible{text-decoration:underline}
 /* no pinch-zoom on the wall gallery: zoom is only in the full view */
 .car,.track{touch-action:pan-y}
+
+/* menu sintetico nell'intestazione; galleria a tutta altezza */
+.mast{justify-content:space-between;align-items:baseline}
+.mnav{display:flex;gap:22px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mnav a{color:var(--mute);text-decoration:none;padding:6px 0}
+.mnav a:hover,.mnav a:focus-visible{color:var(--ink)}
+.car{padding-bottom:0}
+.slide{--h:clamp(360px,calc(100vh - var(--mh,64px)),1400px)}
+@supports(height:100svh){.slide{--h:clamp(360px,calc(100svh - var(--mh,64px)),1400px)}}
+@media(max-width:760px){
+ .mnav{display:none}
+ .slide{--h:clamp(380px,calc(100svh - var(--mh,60px) - 110px),1100px)}   /* sotto si intravede il titolo: invita a scorrere */
+}
+@media(hover:hover) and (pointer:fine){.nav{bottom:24px}}
+html{scroll-padding-top:16px}
