@@ -354,7 +354,13 @@ body.lbon>header,body.lbon>main,body.lbon>footer{visibility:hidden}
 @supports(height:100svh){.slide{--h:clamp(360px,calc(100svh - var(--mh,64px)),1400px)}}
 @media(max-width:760px){
  .mnav{display:none}
- .slide{--h:clamp(380px,calc(100svh - var(--mh,60px) - 110px),1100px)}   /* sotto si intravede il titolo: invita a scorrere */
+ .slide{--h:clamp(380px,calc(100svh - var(--mh,60px)),1100px)}
+ .down{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;display:block;width:44px;height:44px;opacity:.55;transition:opacity .4s}
+ .down svg{width:44px;height:44px;fill:none;stroke:#141414;stroke-width:1.3}
+ body.scrolled .down{opacity:0;pointer-events:none}
 }
 @media(hover:hover) and (pointer:fine){.nav{bottom:24px}}
 html{scroll-padding-top:16px}
+
+.down{display:none}
+@media(max-width:760px){.down{display:block}}

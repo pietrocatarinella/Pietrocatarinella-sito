@@ -6,7 +6,7 @@
 <title>Pietro Catarinella — The Aftergaze</title>
 <link rel="canonical" href="https://pietrocatarinella.com/">
 <meta name="description" content="Pietro Catarinella (Rome, 1983), artist based in Milan. The Aftergaze: oil paintings on linen, 2026.">
-<link rel="stylesheet" href="style.css?v=20261226n">
+<link rel="stylesheet" href="style.css?v=20261226p">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pietro Catarinella","jobTitle":"Artist","birthPlace":"Rome","homeLocation":"Milan","url":"https://www.pietrocatarinella.com","sameAs":["https://www.instagram.com/pietro_catarinella_/"]}</script>
 </head>
 <body>
@@ -16,14 +16,14 @@
 </header>
 <script>
 (function(){var m=document.querySelector('.mast');function fit(){document.documentElement.style.setProperty('--mh',m.offsetHeight+'px');}
-fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
+fit();addEventListener('resize',fit);addEventListener('scroll',function(){document.body.classList.toggle('scrolled',scrollY>40);},{passive:true});addEventListener('orientationchange',fit);
 var cv=document.querySelector('.mnav a[href="#cv"]');if(cv)cv.addEventListener('click',function(){var c=document.getElementById('cvbody'),b=document.querySelector('.tog');if(c&&c.hidden&&b)b.click();});})();
 </script>
 
 <main class="wrap">
   <section class="car" id="works" aria-label="Works" aria-roledescription="carousel">
     <div class="track" id="track" tabindex="0"></div>
-    <div class="nav"><button id="pv" aria-label="Previous work"><svg viewBox="0 0 36 36"><path d="M21 11 14 18 21 25"/></svg></button><button id="nx" aria-label="Next work"><svg viewBox="0 0 36 36"><path d="M15 11 22 18 15 25"/></svg></button></div>
+    <a class="down" href="#text" aria-label="Scroll down"><svg viewBox="0 0 44 44"><path d="M15 19 22 26 29 19"/></svg></a><div class="nav"><button id="pv" aria-label="Previous work"><svg viewBox="0 0 36 36"><path d="M21 11 14 18 21 25"/></svg></button><button id="nx" aria-label="Next work"><svg viewBox="0 0 36 36"><path d="M15 11 22 18 15 25"/></svg></button></div>
   </section>
 
 
