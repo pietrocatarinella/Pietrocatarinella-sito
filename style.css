@@ -404,3 +404,5 @@ html{scroll-padding-top:16px}
 @media(max-width:760px){.tfoot,.tfoot .lsw{font-size:14px}}
 /* CV: stessa larghezza massima della colonna di testo sopra */
 #cv > div{max-width:640px}
+/* più aria tra EN | IT della biografia e la foto dei telai */
+.stDet{padding-top:clamp(28px,3vw,44px)!important}
