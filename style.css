@@ -418,3 +418,6 @@ html{scroll-padding-top:16px}
 .cvpre h3:first-child{margin-top:14px}
 #cv .tog.lead2{margin-top:22px}
 #cvbody h3:first-of-type{margin-top:22px}
+
+/* un po' meno spazio tra le sezioni */
+.sec{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(28px,4vw,52px)}
