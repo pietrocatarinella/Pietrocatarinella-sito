@@ -413,3 +413,8 @@ html{scroll-padding-top:16px}
 .sec h2,.sec h2 .tog{font-size:20px!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;line-height:1.3;margin:0 0 8px!important;color:var(--ink)}
 #about .abL{gap:0}
 @media(max-width:760px){.sec > *{grid-column:1}.sec h2{font-size:18px!important}}
+/* CV: alcune righe sempre visibili, il resto con "Full CV +" */
+.cvlead{margin:0 0 4px;font-size:16px}
+.cvpre h3:first-child{margin-top:14px}
+#cv .tog.lead2{margin-top:22px}
+#cvbody h3:first-of-type{margin-top:22px}
