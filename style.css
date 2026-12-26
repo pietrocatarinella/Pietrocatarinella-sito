@@ -382,3 +382,7 @@ html{scroll-padding-top:16px}
 .tfoot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:1.6em}
 .tfoot .pfl{margin:0!important}
 .tfoot .lsw{margin:0}
+
+/* sezione testo: niente etichetta "Text" (resta solo per i lettori di schermo) */
+#text .abL h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){#text .abL{display:none}}
