@@ -390,3 +390,8 @@ html{scroll-padding-top:16px}
 /* download: tra parentesi, stesso carattere e colore del titolo */
 .dl{display:inline;gap:0}
 .dl .dlw{font:inherit;color:inherit;margin:0}
+
+/* EN | IT: sottolineatura uguale a quella dei link (stesso spessore e distanza dal testo) */
+.lsw button{border-bottom:0!important}
+.lsw button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lsw{font-size:15px;letter-spacing:0}
