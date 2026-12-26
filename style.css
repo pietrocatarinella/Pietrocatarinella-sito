@@ -395,3 +395,10 @@ html{scroll-padding-top:16px}
 .lsw button{border-bottom:0!important}
 .lsw button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .lsw{font-size:15px;letter-spacing:0}
+
+/* dettaglio dello studio tra testo e biografia (al posto del panorama) */
+.stDet{padding-top:0!important}
+.stDet .stImg{display:block;width:100%;max-width:560px;aspect-ratio:2/3;object-fit:cover}
+@media(max-width:760px){.stDet .abL{display:none}}
+#text .tfoot .pfl{text-align:left!important;hyphens:none!important}
+@media(max-width:760px){.tfoot,.tfoot .lsw{font-size:14px}}
