@@ -377,3 +377,8 @@ html{scroll-padding-top:16px}
 @media(max-width:760px){#text{padding-top:48px}.cols .stt{font-size:18px}}
 #text .cols p:first-child{text-align:justify!important;hyphens:auto!important;-webkit-hyphens:auto!important}
 @media(max-width:760px){.cols .stt .bar{display:none}.cols .stt i{display:block;margin-top:4px}html:not([data-lang=it]) .cols .stt i.l-it,html[data-lang=it] .cols .stt i.l-en{display:none!important}}
+
+/* testo: link al portfolio a sinistra e EN | IT a destra sulla stessa riga */
+.tfoot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:1.6em}
+.tfoot .pfl{margin:0!important}
+.tfoot .lsw{margin:0}
