@@ -386,3 +386,7 @@ html{scroll-padding-top:16px}
 /* sezione testo: niente etichetta "Text" (resta solo per i lettori di schermo) */
 #text .abL h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:760px){#text .abL{display:none}}
+
+/* download: tra parentesi, stesso carattere e colore del titolo */
+.dl{display:inline;gap:0}
+.dl .dlw{font:inherit;color:inherit;margin:0}
