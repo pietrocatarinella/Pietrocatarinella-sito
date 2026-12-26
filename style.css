@@ -398,7 +398,9 @@ html{scroll-padding-top:16px}
 
 /* dettaglio dello studio tra testo e biografia (al posto del panorama) */
 .stDet{padding-top:0!important}
-.stDet .stImg{display:block;width:100%;max-width:560px;aspect-ratio:2/3;object-fit:cover}
+.stDet .stImg{display:block;width:100%;max-width:640px;height:auto}
 @media(max-width:760px){.stDet .abL{display:none}}
 #text .tfoot .pfl{text-align:left!important;hyphens:none!important}
 @media(max-width:760px){.tfoot,.tfoot .lsw{font-size:14px}}
+/* CV: stessa larghezza massima della colonna di testo sopra */
+#cv > div{max-width:640px}
