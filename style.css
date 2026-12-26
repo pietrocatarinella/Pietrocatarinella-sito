@@ -428,3 +428,8 @@ html{scroll-padding-top:16px}
 
 /* un po' meno spazio tra le sezioni */
 .sec{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(28px,4vw,52px)}
+
+/* titoli, sottotitolo e testo: stessa dimensione (16px); titoli in neretto, sottotitolo in corsivo */
+.sec h2,.sec h2 .tog{font-size:16px!important;line-height:1.55!important}
+.cols .stt,.cols .stt i{font-size:16px!important;line-height:1.55;margin-bottom:1em}
+@media(max-width:760px){.sec h2,.sec h2 .tog,.cols .stt,.cols .stt i{font-size:16px!important}.sec h2{margin:0 0 2px!important}}
