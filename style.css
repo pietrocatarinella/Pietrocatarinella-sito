@@ -406,3 +406,10 @@ html{scroll-padding-top:16px}
 #cv > div{max-width:640px}
 /* più aria tra EN | IT della biografia e la foto dei telai */
 .stDet{padding-top:clamp(28px,3vw,44px)!important}
+
+/* titoli di sezione tutti uguali al titolo dello statement: 20px, neretto, maiuscole normali, sopra il testo nella colonna destra */
+.sec > *{grid-column:2}
+#text .abL,#studio .abL{display:none}
+.sec h2,.sec h2 .tog{font-size:20px!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;line-height:1.3;margin:0 0 8px!important;color:var(--ink)}
+#about .abL{gap:0}
+@media(max-width:760px){.sec > *{grid-column:1}.sec h2{font-size:18px!important}}
